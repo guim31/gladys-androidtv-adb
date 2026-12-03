@@ -1,14 +1,14 @@
 # Android TV / Fire TV (ADB)
 
-Control your Android TV, Google TV, NVIDIA SHIELD, Android boxes and Amazon Fire TV from Gladys, over the
-local network, with ADB (Android Debug Bridge): power, the application on screen, playback, volume and remote
-keys, plus scene triggers, scene actions and a dashboard widget.
+Control your Android TV, Google TV, NVIDIA SHIELD, Freebox Player POP, Android boxes and Amazon Fire TV from
+Gladys, over the local network, with ADB (Android Debug Bridge): power, the application on screen, playback,
+volume and remote keys, plus scene triggers, scene actions and a dashboard widget.
 
 > **Developed without the hardware: feedback welcome.** The integration is tested against simulated devices
 > built from real outputs, not yet on every model. Tell us on the forum what works on yours.
 
-This integration is not affiliated with Google, Amazon or NVIDIA. Android, Google TV, Fire TV and SHIELD are
-trademarks of their owners.
+This integration is not affiliated with Google, Amazon, NVIDIA or Free. Android, Google TV, Fire TV, SHIELD and
+Freebox are trademarks of their owners.
 
 ## Overview
 
@@ -47,12 +47,12 @@ protocol of the Google TV remote app (Remote v2). Both can be installed together
   your router).
 - Developer options and network debugging enabled on the device (below). It is a one-time setup.
 
-### Android TV, Google TV, NVIDIA SHIELD
+### Android TV, Google TV, NVIDIA SHIELD, Freebox Player POP
 
 1. Settings → Device preferences → About: click **Build** seven times. "You are now a developer" shows.
 2. Settings → Device preferences → Developer options: enable **USB debugging**.
 3. On an NVIDIA SHIELD, also enable **Network debugging** in the same menu: it shows the address to use. On a
-   Chromecast with Google TV and most boxes, USB debugging opens port 5555 on the network.
+   Chromecast with Google TV, a Freebox Player POP and most boxes, USB debugging opens port 5555 on the network.
 
 Some Android 11+ devices only offer "Wireless debugging" (pairing code, random port): that mode is not
 supported. On such a device, run once `adb tcpip 5555` from a computer connected to it (it lasts until the next
@@ -158,6 +158,17 @@ does not.
   YouTube.
 - **Bedtime for the kids**: when YouTube Kids comes to the screen of the children's TV after 9 pm, send a
   message to the parents, or put the TV in standby.
+
+## Freebox Player POP
+
+The Freebox Player POP is an Android TV 10 box. Checked on a real POP:
+
+- **Free TV** (formerly OQEE) shows by its name in the **Application** list and in the **Open an application on
+  the TV** scene action. So do TF1+, M6+ and RMC BFM Play, in their Free builds.
+- To open Free TV from the dashboard, add a **Devices** box with the **Application** feature of the POP: the
+  widget only has keys.
+- **Home screen** is Free's own: the Home key goes back to it.
+- In standby, the POP leaves the network: Gladys shows it off and cannot turn it back on.
 
 ## Troubleshooting
 

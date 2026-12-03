@@ -1,8 +1,8 @@
 # Android TV / Fire TV (ADB) for Gladys Assistant
 
 An external integration for [Gladys Assistant](https://gladysassistant.com) that controls **Android TV, Google
-TV, NVIDIA SHIELD, Android boxes and Amazon Fire TV** over the local network with **ADB** (the Android Debug
-Bridge, network debugging on port 5555). No cloud, no account, nothing installed on the device.
+TV, NVIDIA SHIELD, Freebox Player POP, Android boxes and Amazon Fire TV** over the local network with **ADB** (the
+Android Debug Bridge, network debugging on port 5555). No cloud, no account, nothing installed on the device.
 
 > **Developed without the hardware: feedback welcome.** The integration is built and tested against simulated
 > devices answering in the formats of real ones (collected from the Home Assistant libraries and the Android
@@ -145,5 +145,5 @@ in the manifest (with the `docker_image` tag) must be bumped and committed befor
 
 [Apache-2.0](LICENSE).
 
-This integration is not affiliated with Google, Amazon or NVIDIA. Android, Google TV, Fire TV and SHIELD are
-trademarks of their owners.
+This integration is not affiliated with Google, Amazon, NVIDIA or Free. Android, Google TV, Fire TV, SHIELD and
+Freebox are trademarks of their owners.
