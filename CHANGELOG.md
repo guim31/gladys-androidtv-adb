@@ -10,6 +10,12 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Connect the devices** shows its message in red, in the language of the user,
+  when no address is typed or when a device could not be connected, instead of
+  in green as a success.
+
 ## [1.0.1] - 2026-10-13
 
 ### Added

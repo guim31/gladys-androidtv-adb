@@ -89,7 +89,8 @@ die Frage bei jeder Verbindung wieder.
 Gladys fragt einmal von selbst, direkt nachdem du die Adresse gespeichert hast. Wenn du die Frage verpasst hast
 (Bildschirm aus, niemand vor dem Fernseher), schalte den Fernseher ein und starte unten in der Konfiguration die
 Aktion **Geräte verbinden**: Die Frage erscheint erneut, und das Ergebnis zeigt für jede Adresse, ob Gladys
-verbunden ist. Es zeigt auch den Fingerabdruck des Schlüssels, zum Vergleich mit dem auf dem Bildschirm.
+verbunden ist. Es zeigt auch den Fingerabdruck des Schlüssels, zum Vergleich mit dem auf dem Bildschirm. Es
+erscheint rot, wenn keine Adresse eingetragen ist oder ein Gerät nicht verbunden werden konnte.
 
 ## Geräte
 
