@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
 import { HEARTBEAT_MS } from '../src/hub.js';
 import { registerHandlers } from '../src/app.js';
+import { CONNECT_TEXT } from '../src/i18n.js';
 import { BRAVIA, CHROMECAST, FIRE_TV, SHIELD } from './fixtures/devices.js';
 import { createWorld, recordingLogger } from './helpers/world.js';
 import { closedPort } from './helpers/fakeAdbd.js';
@@ -216,8 +217,28 @@ test('an address where nothing answers is reported, with what to check', async (
   assert.equal(connected, false);
   assert.match(message.en, /Not an IP address: 300\.1\.2\.3/);
   assert.match(message.en, /Never reached: 127\.0\.0\.1/);
+  // A device left unconnected makes the action fail: red under the button,
+  // with the whole report in the language of the user.
   const ack = await gladys.fake.action('connect', {});
-  assert.match(ack.data.message.de, /nicht erreichbar/);
+  assert.equal(ack.success, false);
+  assert.deepEqual(Object.keys(ack.error).sort(), ['de', 'en', 'es', 'fr']);
+  assert.match(ack.error.de, /nicht erreichbar/);
+  assert.match(ack.error.fr, /Clé de Gladys/);
+});
+
+test('"Connect the devices" without any address fails in the language of the user', async (t) => {
+  const gladys = createFakeGladys({ config: { hosts: '' } });
+  const app = registerHandlers(gladys, {
+    dataDir: await mkdtemp(join(tmpdir(), 'gladys-androidtv-adb-')),
+    timers: false,
+    logger: recordingLogger([]),
+  });
+  t.after(() => app.stop());
+  await gladys.connect();
+  const ack = await gladys.fake.action('connect', {});
+  assert.equal(ack.success, false, 'red, not green');
+  assert.deepEqual(ack.error, CONNECT_TEXT.none);
+  assert.match(ack.error.fr, /Saisissez l'adresse IP/);
 });
 
 test('commands: power, application, volume and keys', async (t) => {

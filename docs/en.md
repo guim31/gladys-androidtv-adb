@@ -85,7 +85,8 @@ at every connection.
 Gladys asks once by itself, right after you saved the address. If you missed the question (screen off, nobody
 in front of the TV), turn the TV on and run the **Connect the devices** action at the bottom of the
 Configuration screen: the question shows again, and the result tells, for each address, whether Gladys is
-connected. It also shows the fingerprint of the key, to compare with the one on the screen.
+connected. It also shows the fingerprint of the key, to compare with the one on the screen. It shows in red
+when no address is typed or when a device could not be connected.
 
 ## Devices
 

@@ -173,6 +173,25 @@ export const ERROR_TEXT = {
   },
 };
 
+/**
+ * An error whose `message` is a { en, fr, de, es } object instead of a string,
+ * for the buttons of the Configuration screen. The SDK relays `message`
+ * untouched, and the screen shows it in red, in the language of the user, as
+ * it does for a success message. The logs keep the English text.
+ */
+export class ActionFailure extends Error {
+  /** @param {{ en: string, fr: string, de: string, es: string }} text */
+  constructor(text) {
+    super(text.en);
+    this.name = 'ActionFailure';
+    this.message = text;
+  }
+
+  toString() {
+    return `${this.name}: ${this.message.en}`;
+  }
+}
+
 /** Builds an Error whose message is in the given language. */
 export function localizedError(entry, language, ...args) {
   const text = entry[language] ?? entry.en;

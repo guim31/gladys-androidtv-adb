@@ -91,6 +91,7 @@ Gladys pregunta una vez por sí mismo, justo después de guardar la dirección. 
 apagada, nadie delante del televisor), encienda el televisor y ejecute la acción **Conectar los dispositivos**
 al final de la pantalla Configuración: la pregunta vuelve a aparecer, y el resultado indica, para cada dirección,
 si Gladys está conectado. También muestra la huella de la clave, para compararla con la de la pantalla.
+Aparece en rojo cuando no hay ninguna dirección o cuando un dispositivo no se ha podido conectar.
 
 ## Dispositivos
 
