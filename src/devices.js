@@ -105,7 +105,8 @@ export function defaultName(entry) {
  * The application options: the launchable applications, the known ones first,
  * plus the foreground one (so the selector can show it). A known application
  * installed under several packages is offered once, by its first package (a
- * Freebox Player POP has two home screens and two Disney+).
+ * Freebox Player POP holds Google's home screen next to its own, and Disney+
+ * may come with a Freebox launcher).
  * @param {object} entry a store entry
  * @param {string} language
  */

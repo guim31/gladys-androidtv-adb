@@ -105,7 +105,8 @@ Each TV or box is one device, named after its model (you can rename it). Its fea
 The **Application** list holds the installed applications that open from the home screen, with their names for
 the common ones (Netflix, YouTube, Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Free TV, TF1+, M6+,
 Spotify, Deezer, Plex, Kodi, VLC…) and the package name for the others. An application installed under two
-packages shows once (on a Freebox Player POP: the home screen, Disney+). It is read again every six hours.
+packages shows once (for example the home screen of a Freebox Player POP, which also holds Google's). It is read
+again every six hours.
 
 ### Refresh
 
@@ -163,7 +164,7 @@ does not.
 The Freebox Player POP is an Android TV 10 box. Checked on a real POP:
 
 - **Free TV** (formerly OQEE) shows by its name in the **Application** list and in the **Open an application on
-  the TV** scene action. So do TF1+, M6+ and RMC BFM Play, in their Free builds.
+  the TV** scene action. So do TF1+, M6+ and RMC BFM Play, in their Free builds, if you installed them.
 - To open Free TV from the dashboard, add a **Devices** box with the **Application** feature of the POP: the
   widget only has keys.
 - **Home screen** is Free's own: the Home key goes back to it.

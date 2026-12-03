@@ -316,7 +316,8 @@ premier test sur la NVIDIA SHIELD (`node scripts/probe.mjs <ip> --raw`).
 - Android 10 (API 29), débogage réseau sur 5555. Sans la case « Toujours autoriser » cochée, la clé n'est pas
   retenue : la demande revient à chaque connexion.
 - Lectures conformes au code (profil `FREEBOX_POP` des tests). `cmd package query-activities --components`
-  marche : 29 applications lançables sur 126 paquets.
+  marche : 29 applications lançables sur 126 paquets (les applications sont celles que son propriétaire a
+  installées : une autre Pop aura sa propre liste).
 - Écran d'accueil `net.oqee.launcher`, alors que `com.google.android.tvlauncher` est installé sans être lançable :
   ajouté comme paquet connu, il doublait « Écran d'accueil ». Même chose pour Disney+ (`com.disney.disneyplus` et
   `fr.freebox.disneypluslauncher`). D'où une option par application connue, par son premier paquet installé.

@@ -109,8 +109,8 @@ Jeder Fernseher und jede Box ist ein Gerät, benannt nach dem Modell (du kannst 
 Die Liste **App** enthält die installierten Apps, die sich vom Startbildschirm öffnen lassen, mit ihrem Namen für
 die gängigen (Netflix, YouTube, Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Free TV, TF1+, M6+,
 Spotify, Deezer, Plex, Kodi, VLC…) und dem Paketnamen für die anderen. Eine unter zwei Paketen installierte App
-erscheint nur einmal (auf einem Freebox Player POP: der Startbildschirm, Disney+). Die Liste wird alle sechs
-Stunden neu gelesen.
+erscheint nur einmal (zum Beispiel der Startbildschirm eines Freebox Player POP, der auch den von Google hat). Die
+Liste wird alle sechs Stunden neu gelesen.
 
 ### Aktualisierung
 
@@ -173,7 +173,8 @@ bietet eine an; diese Integration nicht.
 Der Freebox Player POP ist eine Android-TV-10-Box. Geprüft an einem echten POP:
 
 - **Free TV** (früher OQEE) erscheint mit seinem Namen in der Liste **App** und in der Szenen-Aktion **App auf
-  dem Fernseher öffnen**. Ebenso TF1+, M6+ und RMC BFM Play, in ihrer Free-Version.
+  dem Fernseher öffnen**. Ebenso TF1+, M6+ und RMC BFM Play, in ihrer Free-Version, wenn du sie installiert
+  hast.
 - Um Free TV vom Dashboard aus zu öffnen, füge eine Box **Geräte** mit der Funktion **App** des POP hinzu: Das
   Widget hat nur Tasten.
 - **Startbildschirm** ist der von Free: Die Home-Taste führt dorthin zurück.

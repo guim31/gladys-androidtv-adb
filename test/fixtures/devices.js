@@ -152,7 +152,8 @@ export const ANDROID13 = {
 /**
  * Freebox Player POP, Android TV 10 — outputs read for real (scripts/probe.mjs
  * --raw): its own home screen next to Google's (installed, never shown), Free
- * TV, the "free" builds of the French services, a second Disney+ launcher.
+ * TV, the "free" builds of the French services, a second Disney+ launcher. The
+ * applications are some of those its owner installed, not what every POP has.
  */
 export const FREEBOX_POP = {
   label: 'Freebox Player POP (Android 10)',
