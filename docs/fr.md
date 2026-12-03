@@ -91,7 +91,8 @@ revient à chaque connexion.
 Gladys pose la question une fois de lui-même, juste après l'enregistrement de l'adresse. Si vous l'avez manquée
 (écran éteint, personne devant la TV), allumez la TV et lancez l'action **Connecter les appareils** en bas de
 l'écran Configuration : la question réapparaît, et le résultat indique, pour chaque adresse, si Gladys est
-connecté. Il affiche aussi l'empreinte de la clé, à comparer avec celle de l'écran.
+connecté. Il affiche aussi l'empreinte de la clé, à comparer avec celle de l'écran. Il s'affiche en rouge
+quand aucune adresse n'est saisie ou qu'un appareil n'a pas pu être connecté.
 
 ## Appareils
 
