@@ -35,7 +35,7 @@ export const APPS = [
   {
     key: 'disney_plus',
     name: 'Disney+',
-    // The Freebox Player POP also has a launcher of its own for Disney+.
+    // Seen on a Freebox Player POP: a Freebox launcher for Disney+, next to the app.
     packages: ['com.disney.disneyplus', 'fr.freebox.disneypluslauncher'],
   },
   {

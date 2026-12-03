@@ -12,10 +12,11 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- Readable names for Free TV, TF1+, M6+, RMC BFM Play, Okoo, TuneIn Radio and Radioplayer, and for the
-  packages of a Freebox Player POP (its home screen, its Disney+ launcher, Apple TV, Paramount+), in the
-  **Application** list and in the scene action and trigger lists. An application installed under two packages
-  (the home screen and Disney+ on a Freebox Player POP) shows once in the **Application** list.
+- Readable names for Free TV, TF1+, M6+, RMC BFM Play, Okoo, TuneIn Radio and Radioplayer, and for packages
+  seen on a Freebox Player POP (its home screen, the Freebox launcher of Disney+, the Android TV builds of Apple
+  TV and Paramount+), in the **Application** list and in the scene action and trigger lists. An application
+  installed under two packages (the home screen of a Freebox Player POP, which also holds Google's) shows once
+  in the **Application** list.
 - Documentation: a **Freebox Player POP** section (Free TV, its home screen, standby), and the POP named next
   to the NVIDIA SHIELD.
 

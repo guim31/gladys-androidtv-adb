@@ -112,8 +112,8 @@ Chaque TV ou box est un appareil, nommé d'après son modèle (vous pouvez le re
 La liste **Application** contient les applications installées qui s'ouvrent depuis l'écran d'accueil, avec leur
 nom pour les plus courantes (Netflix, YouTube, Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Free TV,
 TF1+, M6+, Spotify, Deezer, Plex, Kodi, VLC…) et le nom de paquet pour les autres. Une application installée sous
-deux paquets n'y figure qu'une fois (sur une Freebox Player POP : l'écran d'accueil, Disney+). Elle est relue
-toutes les six heures.
+deux paquets n'y figure qu'une fois (par exemple l'écran d'accueil d'une Freebox Player POP, qui a aussi celui de
+Google). Elle est relue toutes les six heures.
 
 ### Rafraîchissement
 
@@ -175,7 +175,8 @@ Assistant en propose une ; cette intégration non.
 La Freebox Player POP est une box Android TV 10. Vérifié sur une vraie Pop :
 
 - **Free TV** (anciennement OQEE) figure sous son nom dans la liste **Application** et dans l'action de scène
-  **Ouvrir une application sur la TV**. TF1+, M6+ et RMC BFM Play aussi, dans leur version Free.
+  **Ouvrir une application sur la TV**. TF1+, M6+ et RMC BFM Play aussi, dans leur version Free, si vous les
+  avez installées.
 - Pour ouvrir Free TV depuis le tableau de bord, ajoutez une boîte **Appareils** avec la fonctionnalité
   **Application** de la Pop : le widget n'a que des touches.
 - **Écran d'accueil** est celui de Free : la touche Accueil y ramène.
