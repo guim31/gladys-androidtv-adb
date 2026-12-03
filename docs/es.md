@@ -108,8 +108,10 @@ Cada televisor o caja es un dispositivo, con el nombre de su modelo (puede cambi
 | Subir volumen, Bajar volumen, Silencio   | Botones TV          | las teclas de volumen (en una caja, transmitidas al televisor por HDMI-CEC)                                    |
 
 La lista **Aplicación** contiene las aplicaciones instaladas que se abren desde la pantalla de inicio, con su
-nombre para las más comunes (Netflix, YouTube, Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Spotify,
-Deezer, Plex, Kodi, VLC…) y el nombre de paquete para las demás. Se vuelve a leer cada seis horas.
+nombre para las más comunes (Netflix, YouTube, Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Free TV,
+TF1+, M6+, Spotify, Deezer, Plex, Kodi, VLC…) y el nombre de paquete para las demás. Una aplicación instalada con
+dos paquetes aparece una sola vez (en un Freebox Player POP: la pantalla de inicio, Disney+). Se vuelve a leer
+cada seis horas.
 
 ### Actualización
 

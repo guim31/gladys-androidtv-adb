@@ -10,6 +10,13 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- Readable names for Free TV, TF1+, M6+, RMC BFM Play, Okoo, TuneIn Radio and Radioplayer, and for the
+  packages of a Freebox Player POP (its home screen, its Disney+ launcher, Apple TV, Paramount+), in the
+  **Application** list and in the scene action and trigger lists. An application installed under two packages
+  (the home screen and Disney+ on a Freebox Player POP) shows once in the **Application** list.
+
 ## [1.0.1] - 2026-10-13
 
 ### Added

@@ -18,7 +18,7 @@ which application is on screen. Both can run side by side.
 - **One device per TV or box**, identified by its serial number (else its MAC address), added by IP address:
   - **Power**: screen on or in standby (screensaver counted as on); waking up and putting to sleep.
   - **Application**: the application on screen, with a readable name for the common ones (Netflix, YouTube,
-    Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Spotify, Plex, Kodi, VLC…); choosing another one in
+    Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Free TV, TF1+, M6+, Spotify, Plex, Kodi, VLC…); choosing another one in
     the list opens it.
   - **Playback state**: playing, paused, stopped, nothing playing, screensaver, standby (from
     `dumpsys media_session`).

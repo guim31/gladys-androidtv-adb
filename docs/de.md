@@ -107,8 +107,10 @@ Jeder Fernseher und jede Box ist ein Gerät, benannt nach dem Modell (du kannst 
 | Lauter, Leiser, Stumm                           | TV-Tasten         | die Lautstärketasten (an einer Box per HDMI-CEC an den Fernseher weitergegeben)                                  |
 
 Die Liste **App** enthält die installierten Apps, die sich vom Startbildschirm öffnen lassen, mit ihrem Namen für
-die gängigen (Netflix, YouTube, Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Spotify, Deezer, Plex,
-Kodi, VLC…) und dem Paketnamen für die anderen. Die Liste wird alle sechs Stunden neu gelesen.
+die gängigen (Netflix, YouTube, Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Free TV, TF1+, M6+,
+Spotify, Deezer, Plex, Kodi, VLC…) und dem Paketnamen für die anderen. Eine unter zwei Paketen installierte App
+erscheint nur einmal (auf einem Freebox Player POP: der Startbildschirm, Disney+). Die Liste wird alle sechs
+Stunden neu gelesen.
 
 ### Aktualisierung
 

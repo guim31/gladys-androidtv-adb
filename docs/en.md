@@ -103,8 +103,9 @@ Each TV or box is one device, named after its model (you can rename it). Its fea
 | Volume +, Volume -, Mute             | TV buttons       | the volume keys (on a box, forwarded to the TV by HDMI-CEC)                                   |
 
 The **Application** list holds the installed applications that open from the home screen, with their names for
-the common ones (Netflix, YouTube, Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Spotify, Deezer,
-Plex, Kodi, VLC…) and the package name for the others. It is read again every six hours.
+the common ones (Netflix, YouTube, Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Free TV, TF1+, M6+,
+Spotify, Deezer, Plex, Kodi, VLC…) and the package name for the others. An application installed under two
+packages shows once (on a Freebox Player POP: the home screen, Disney+). It is read again every six hours.
 
 ### Refresh
 

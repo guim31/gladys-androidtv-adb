@@ -300,6 +300,51 @@
               }
             },
             {
+              "value": "free_tv",
+              "label": {
+                "en": "Free TV",
+                "fr": "Free TV",
+                "de": "Free TV",
+                "es": "Free TV"
+              }
+            },
+            {
+              "value": "tf1_plus",
+              "label": {
+                "en": "TF1+",
+                "fr": "TF1+",
+                "de": "TF1+",
+                "es": "TF1+"
+              }
+            },
+            {
+              "value": "m6_plus",
+              "label": {
+                "en": "M6+",
+                "fr": "M6+",
+                "de": "M6+",
+                "es": "M6+"
+              }
+            },
+            {
+              "value": "rmc_bfm_play",
+              "label": {
+                "en": "RMC BFM Play",
+                "fr": "RMC BFM Play",
+                "de": "RMC BFM Play",
+                "es": "RMC BFM Play"
+              }
+            },
+            {
+              "value": "okoo",
+              "label": {
+                "en": "Okoo",
+                "fr": "Okoo",
+                "de": "Okoo",
+                "es": "Okoo"
+              }
+            },
+            {
               "value": "spotify",
               "label": {
                 "en": "Spotify",
@@ -324,6 +369,24 @@
                 "fr": "YouTube Music",
                 "de": "YouTube Music",
                 "es": "YouTube Music"
+              }
+            },
+            {
+              "value": "tunein",
+              "label": {
+                "en": "TuneIn Radio",
+                "fr": "TuneIn Radio",
+                "de": "TuneIn Radio",
+                "es": "TuneIn Radio"
+              }
+            },
+            {
+              "value": "radioplayer",
+              "label": {
+                "en": "Radioplayer",
+                "fr": "Radioplayer",
+                "de": "Radioplayer",
+                "es": "Radioplayer"
               }
             },
             {
@@ -744,6 +807,51 @@
               }
             },
             {
+              "value": "free_tv",
+              "label": {
+                "en": "Free TV",
+                "fr": "Free TV",
+                "de": "Free TV",
+                "es": "Free TV"
+              }
+            },
+            {
+              "value": "tf1_plus",
+              "label": {
+                "en": "TF1+",
+                "fr": "TF1+",
+                "de": "TF1+",
+                "es": "TF1+"
+              }
+            },
+            {
+              "value": "m6_plus",
+              "label": {
+                "en": "M6+",
+                "fr": "M6+",
+                "de": "M6+",
+                "es": "M6+"
+              }
+            },
+            {
+              "value": "rmc_bfm_play",
+              "label": {
+                "en": "RMC BFM Play",
+                "fr": "RMC BFM Play",
+                "de": "RMC BFM Play",
+                "es": "RMC BFM Play"
+              }
+            },
+            {
+              "value": "okoo",
+              "label": {
+                "en": "Okoo",
+                "fr": "Okoo",
+                "de": "Okoo",
+                "es": "Okoo"
+              }
+            },
+            {
               "value": "spotify",
               "label": {
                 "en": "Spotify",
@@ -768,6 +876,24 @@
                 "fr": "YouTube Music",
                 "de": "YouTube Music",
                 "es": "YouTube Music"
+              }
+            },
+            {
+              "value": "tunein",
+              "label": {
+                "en": "TuneIn Radio",
+                "fr": "TuneIn Radio",
+                "de": "TuneIn Radio",
+                "es": "TuneIn Radio"
+              }
+            },
+            {
+              "value": "radioplayer",
+              "label": {
+                "en": "Radioplayer",
+                "fr": "Radioplayer",
+                "de": "Radioplayer",
+                "es": "Radioplayer"
               }
             },
             {
