@@ -110,8 +110,10 @@ Chaque TV ou box est un appareil, nommé d'après son modèle (vous pouvez le re
 | Volume +, Volume -, Muet                         | Boutons TV          | les touches de volume (sur une box, transmises à la TV par HDMI-CEC)                                  |
 
 La liste **Application** contient les applications installées qui s'ouvrent depuis l'écran d'accueil, avec leur
-nom pour les plus courantes (Netflix, YouTube, Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Spotify,
-Deezer, Plex, Kodi, VLC…) et le nom de paquet pour les autres. Elle est relue toutes les six heures.
+nom pour les plus courantes (Netflix, YouTube, Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Free TV,
+TF1+, M6+, Spotify, Deezer, Plex, Kodi, VLC…) et le nom de paquet pour les autres. Une application installée sous
+deux paquets n'y figure qu'une fois (sur une Freebox Player POP : l'écran d'accueil, Disney+). Elle est relue
+toutes les six heures.
 
 ### Rafraîchissement
 

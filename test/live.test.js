@@ -13,7 +13,7 @@ import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
 import { HEARTBEAT_MS } from '../src/hub.js';
 import { registerHandlers } from '../src/app.js';
 import { CONNECT_TEXT } from '../src/i18n.js';
-import { BRAVIA, CHROMECAST, FIRE_TV, SHIELD } from './fixtures/devices.js';
+import { BRAVIA, CHROMECAST, FIRE_TV, FREEBOX_POP, SHIELD } from './fixtures/devices.js';
 import { createWorld, recordingLogger } from './helpers/world.js';
 import { closedPort } from './helpers/fakeAdbd.js';
 
@@ -346,8 +346,56 @@ test('a device without query-activities still offers its known applications', as
   ).supported_options;
   assert.deepEqual(
     options.map((o) => o.label),
-    ['YouTube', 'Netflix', "Écran d'accueil"].sort((a, b) => a.localeCompare(b, 'fr')),
+    // TuneIn is known, the Sony TV application is not: without query-activities, left out.
+    ['YouTube', 'Netflix', 'TuneIn Radio', "Écran d'accueil"].sort((a, b) =>
+      a.localeCompare(b, 'fr'),
+    ),
   );
+});
+
+test('a Freebox Player POP: its applications by name, each one offered once', async (t) => {
+  const world = await createWorld(t, { profiles: [FREEBOX_POP], create: false });
+  const [device] = world.gladys.fake.discoveredDevices;
+  assert.equal(device.name, 'Freebox Player POP');
+  const options = device.features.find(
+    (f) => f.external_id === feature(device, 'app'),
+  ).supported_options;
+  // Google's launcher and the Freebox Disney+ launcher are left out: their
+  // application is already offered by its first package.
+  assert.deepEqual(Object.fromEntries(options.map((o) => [o.value, o.label])), {
+    'com.android.tv.settings': 'Paramètres',
+    'com.android.vending': 'Google Play',
+    'com.apple.atve.androidtv.appletv': 'Apple TV',
+    'com.cbs.ca': 'Paramount+',
+    'com.disney.disneyplus': 'Disney+',
+    'com.netflix.ninja': 'Netflix',
+    'com.nextinteractive.rmcbfmplay.tv.free': 'RMC BFM Play',
+    'fr.francetv.zouzous': 'Okoo',
+    'fr.freebox.fbx8lc.fbxdiags': 'fr.freebox.fbx8lc.fbxdiags',
+    'fr.m6.m6replay.free': 'M6+',
+    'fr.tf1.mytf1.free': 'TF1+',
+    'net.oqee.androidtv': 'Free TV',
+    'net.oqee.launcher': "Écran d'accueil",
+  });
+  // An unknown package still comes last.
+  assert.equal(options.at(-1).value, 'fr.freebox.fbx8lc.fbxdiags');
+});
+
+test('a Freebox Player POP: Free TV opens by its key, the home screen by the Home key', async (t) => {
+  const world = await createWorld(t, { profiles: [FREEBOX_POP] });
+  const [{ sim }] = world.devices;
+  const device = world.gladysDevice(world.devices[0]);
+  const run = (key, fields) =>
+    world.gladys.fake.sceneAction(key, { device: device.external_id, ...fields });
+
+  const freeTv = await run('launch_app', { app: 'free_tv' });
+  assert.equal(freeTv.success, true, freeTv.error);
+  assert.equal(sim.state.app, 'net.oqee.androidtv');
+  assert.equal((await run('launch_app', { app: 'tf1_plus' })).success, true);
+  assert.equal(sim.state.app, 'fr.tf1.mytf1.free');
+  assert.equal((await run('launch_app', { app: 'home' })).success, true);
+  assert.equal(sim.log.keys.at(-1), 3);
+  assert.equal(sim.state.app, 'net.oqee.launcher');
 });
 
 test('the configuration: an address removed is let go, an address added is identified', async (t) => {
