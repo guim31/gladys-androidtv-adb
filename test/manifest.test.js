@@ -60,8 +60,9 @@ test('the manifest version is the package version, and the image is tagged with 
   assert.ok(manifest.docker_image.endsWith(`:${manifest.version}`));
 });
 
-test('scene triggers, scene actions and widgets require Gladys >= 5.1.0', () => {
-  assert.equal(manifest.gladys_version, '>=5.1.0');
+test('the search keywords require Gladys >= 5.3.0 (5.1.0 for widgets and scenes)', () => {
+  assert.equal(manifest.gladys_version, '>=5.3.0');
+  assert.ok(manifest.keywords.includes('Freebox Player POP'));
 });
 
 test('every manifest action has a handler, and vice versa', () => {

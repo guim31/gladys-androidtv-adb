@@ -44,7 +44,7 @@ protocolo de la aplicación mando de Google TV (Remote v2). Ambas pueden instala
 
 ## Requisitos
 
-- Gladys Assistant **5.1.0** o posterior.
+- Gladys Assistant **5.3.0** o posterior.
 - El dispositivo y Gladys en la misma red local, el dispositivo con una dirección IP fija (una reserva DHCP en su
   router).
 - Las opciones para desarrolladores y la depuración por red activadas en el dispositivo (más abajo). Se hace una

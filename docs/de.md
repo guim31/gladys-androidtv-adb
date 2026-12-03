@@ -44,7 +44,7 @@ Protokoll der Google-TV-Fernbedienungs-App (Remote v2). Beide lassen sich zusamm
 
 ## Voraussetzungen
 
-- Gladys Assistant **5.1.0** oder neuer.
+- Gladys Assistant **5.3.0** oder neuer.
 - Das Gerät und Gladys im selben lokalen Netzwerk, das Gerät mit fester IP-Adresse (eine DHCP-Reservierung in
   deinem Router).
 - Entwickleroptionen und Netzwerk-Debugging auf dem Gerät aktiviert (siehe unten). Das ist nur einmal nötig.

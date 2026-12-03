@@ -78,7 +78,7 @@ test/                             node --test: SDK fake Gladys, fake adbd on 127
   catalog `description` holds 10 to 100 characters per language. A field the
   older cores do not know needs a higher `gladys_version` minimum
   (`categories`: 4.86.0; `widgets`, `scene_triggers`, `scene_actions`,
-  `type: "provider"`: 5.1.0). `test/manifest.test.js` ties the manifest to the
+  `type: "provider"`: 5.1.0; `keywords`, `countries`: 5.3.0). `test/manifest.test.js` ties the manifest to the
   code (defaults, action, scene and widget handlers): change both sides
   together.
 - **User-facing text** comes in four languages (`en`, `fr`, `de` with "du",
@@ -210,7 +210,8 @@ code de ce dépôt. Compléter ce fichier quand un nouveau piège est découvert
   d'après `language` est correct.
 - Les filtres de scène ne font qu'égalité et appartenance : un seuil reste le travail d'un capteur.
 - **Les clés de widgets, de déclencheurs et d'actions sont figées une fois publiées.**
-- `gladys_version` `>=5.1.0` dès qu'il y a widgets, déclencheurs ou actions de scène.
+- `gladys_version` `>=5.1.0` dès qu'il y a widgets, déclencheurs ou actions de scène, `>=5.3.0` avec des
+  `keywords` (termes de recherche du catalogue, jamais affichés : 10 au plus, 2 à 30 caractères).
 
 ## Store
 

@@ -42,7 +42,7 @@ protocol of the Google TV remote app (Remote v2). Both can be installed together
 
 ## Requirements
 
-- Gladys Assistant **5.1.0** or later.
+- Gladys Assistant **5.3.0** or later.
 - The device and Gladys on the same local network, the device with a fixed IP address (a DHCP reservation in
   your router).
 - Developer options and network debugging enabled on the device (below). It is a one-time setup.

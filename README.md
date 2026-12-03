@@ -37,7 +37,8 @@ and a scene is editable by every Gladys administrator. Home Assistant's `android
 
 ## Requirements
 
-- Gladys Assistant **5.1.0** or later (widgets, scene triggers and actions).
+- Gladys Assistant **5.3.0** or later (search keywords of the catalog; 5.1.0 for widgets, scene triggers and
+  actions).
 - The device on the same local network, with a fixed IP address, developer options and **network debugging**
   enabled (Fire TV: _ADB debugging_). Android 11+ _wireless debugging_ (pairing code) is not supported.
 

@@ -45,7 +45,7 @@ protocole de l'application télécommande Google TV (Remote v2). Les deux peuven
 
 ## Prérequis
 
-- Gladys Assistant **5.1.0** ou plus récent.
+- Gladys Assistant **5.3.0** ou plus récent.
 - L'appareil et Gladys sur le même réseau local, l'appareil avec une adresse IP fixe (une réservation DHCP dans
   votre box).
 - Les options pour les développeurs et le débogage réseau activés sur l'appareil (ci-dessous). C'est à faire une
