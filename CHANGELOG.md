@@ -16,6 +16,8 @@ the notes of the version's GitHub Release.
   packages of a Freebox Player POP (its home screen, its Disney+ launcher, Apple TV, Paramount+), in the
   **Application** list and in the scene action and trigger lists. An application installed under two packages
   (the home screen and Disney+ on a Freebox Player POP) shows once in the **Application** list.
+- Documentation: a **Freebox Player POP** section (Free TV, its home screen, standby), and the POP named next
+  to the NVIDIA SHIELD.
 
 ## [1.0.1] - 2026-10-13
 

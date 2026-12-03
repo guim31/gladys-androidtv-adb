@@ -1,15 +1,15 @@
 # Android TV / Fire TV (ADB)
 
-Controle sus Android TV, Google TV, NVIDIA SHIELD, cajas Android y Amazon Fire TV desde Gladys, por la red
-local, mediante ADB (Android Debug Bridge): encendido, la aplicación en pantalla, la reproducción, el volumen y
-las teclas del mando, además de disparadores y acciones de escena y un widget para el panel.
+Controle sus Android TV, Google TV, NVIDIA SHIELD, Freebox Player POP, cajas Android y Amazon Fire TV desde Gladys,
+por la red local, mediante ADB (Android Debug Bridge): encendido, la aplicación en pantalla, la reproducción, el
+volumen y las teclas del mando, además de disparadores y acciones de escena y un widget para el panel.
 
 > **Desarrollada sin el hardware: sus comentarios son bienvenidos.** La integración se prueba con dispositivos
 > simulados construidos a partir de salidas reales, todavía no con cada modelo. Cuéntenos en el foro qué
 > funciona en el suyo.
 
-Esta integración no está afiliada a Google, Amazon ni NVIDIA (not affiliated with Google, Amazon or NVIDIA).
-Android, Google TV, Fire TV y SHIELD son marcas de sus propietarios.
+Esta integración no está afiliada a Google, Amazon, NVIDIA ni Free (not affiliated with Google, Amazon, NVIDIA
+or Free). Android, Google TV, Fire TV, SHIELD y Freebox son marcas de sus propietarios.
 
 ## Presentación
 
@@ -50,14 +50,14 @@ protocolo de la aplicación mando de Google TV (Remote v2). Ambas pueden instala
 - Las opciones para desarrolladores y la depuración por red activadas en el dispositivo (más abajo). Se hace una
   sola vez.
 
-### Android TV, Google TV, NVIDIA SHIELD
+### Android TV, Google TV, NVIDIA SHIELD, Freebox Player POP
 
 1. Ajustes → Preferencias del dispositivo → Información: haga clic siete veces en **Compilación**. Aparece «Ya
    es desarrollador».
 2. Ajustes → Preferencias del dispositivo → Opciones para desarrolladores: active la **Depuración USB**.
 3. En una NVIDIA SHIELD, active también la **Depuración por red** en el mismo menú: muestra la dirección que
-   debe usar. En un Chromecast con Google TV y la mayoría de las cajas, la depuración USB abre el puerto 5555 en
-   la red.
+   debe usar. En un Chromecast con Google TV, un Freebox Player POP y la mayoría de las cajas, la depuración USB
+   abre el puerto 5555 en la red.
 
 Algunos dispositivos con Android 11+ solo ofrecen la «Depuración inalámbrica» (código de emparejamiento, puerto
 aleatorio): ese modo no es compatible. En un dispositivo así, ejecute una vez `adb tcpip 5555` desde un
@@ -166,6 +166,17 @@ una; esta integración no.
   dirección de una emisión de noticias en directo en YouTube.
 - **Hora de dormir de los niños**: cuando YouTube Kids pasa a la pantalla del televisor de los niños después de
   las 21 h, envíe un mensaje a los padres o ponga el televisor en espera.
+
+## Freebox Player POP
+
+El Freebox Player POP es una caja Android TV 10. Comprobado en un POP real:
+
+- **Free TV** (antes OQEE) aparece con su nombre en la lista **Aplicación** y en la acción de escena **Abrir una
+  aplicación en el televisor**. También TF1+, M6+ y RMC BFM Play, en su versión Free.
+- Para abrir Free TV desde el panel, añada una caja **Dispositivos** con la función **Aplicación** del POP: el
+  widget solo tiene teclas.
+- **Pantalla de inicio** es la de Free: la tecla Inicio vuelve a ella.
+- En reposo, el POP sale de la red: Gladys lo muestra apagado y no puede volver a encenderlo.
 
 ## Solución de problemas
 
