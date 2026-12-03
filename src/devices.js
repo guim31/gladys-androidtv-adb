@@ -103,12 +103,21 @@ export function defaultName(entry) {
 
 /**
  * The application options: the launchable applications, the known ones first,
- * plus the foreground one (so the selector can show it).
+ * plus the foreground one (so the selector can show it). A known application
+ * installed under several packages is offered once, by its first package (a
+ * Freebox Player POP holds Google's home screen next to its own, and Disney+
+ * may come with a Freebox launcher).
  * @param {object} entry a store entry
  * @param {string} language
  */
 export function appOptions(entry, language) {
-  const packages = new Set(entry.apps ?? []);
+  const installed = new Set(entry.apps ?? []);
+  const packages = new Set(
+    [...installed].filter((pkg) => {
+      const known = findAppByPackage(pkg);
+      return !known || known.packages.find((candidate) => installed.has(candidate)) === pkg;
+    }),
+  );
   if (entry.currentApp) {
     packages.add(entry.currentApp);
   }

@@ -1,15 +1,15 @@
 # Android TV / Fire TV (ADB)
 
-Pilotez vos Android TV, Google TV, NVIDIA SHIELD, box Android et Amazon Fire TV depuis Gladys, sur le réseau
-local, par ADB (Android Debug Bridge) : marche/arrêt, application à l'écran, lecture, volume et touches de la
-télécommande, avec des déclencheurs et des actions de scène et un widget de tableau de bord.
+Pilotez vos Android TV, Google TV, NVIDIA SHIELD, Freebox Player POP, box Android et Amazon Fire TV depuis Gladys,
+sur le réseau local, par ADB (Android Debug Bridge) : marche/arrêt, application à l'écran, lecture, volume et
+touches de la télécommande, avec des déclencheurs et des actions de scène et un widget de tableau de bord.
 
 > **Développée sans le matériel : vos retours sont les bienvenus.** L'intégration est testée sur des appareils
 > simulés construits à partir de sorties réelles, pas encore sur chaque modèle. Dites-nous sur le forum ce qui
 > marche chez vous.
 
-Cette intégration n'est affiliée ni à Google, ni à Amazon, ni à NVIDIA (not affiliated with Google, Amazon or
-NVIDIA). Android, Google TV, Fire TV et SHIELD sont des marques de leurs propriétaires.
+Cette intégration n'est affiliée ni à Google, ni à Amazon, ni à NVIDIA, ni à Free (not affiliated with Google,
+Amazon, NVIDIA or Free). Android, Google TV, Fire TV, SHIELD et Freebox sont des marques de leurs propriétaires.
 
 ## Présentation
 
@@ -45,20 +45,20 @@ protocole de l'application télécommande Google TV (Remote v2). Les deux peuven
 
 ## Prérequis
 
-- Gladys Assistant **5.1.0** ou plus récent.
+- Gladys Assistant **5.3.0** ou plus récent.
 - L'appareil et Gladys sur le même réseau local, l'appareil avec une adresse IP fixe (une réservation DHCP dans
   votre box).
 - Les options pour les développeurs et le débogage réseau activés sur l'appareil (ci-dessous). C'est à faire une
   seule fois.
 
-### Android TV, Google TV, NVIDIA SHIELD
+### Android TV, Google TV, NVIDIA SHIELD, Freebox Player POP
 
 1. Paramètres → Préférences de l'appareil → À propos : cliquez sept fois sur **Build**. « Vous êtes maintenant
    un développeur » s'affiche.
 2. Paramètres → Préférences de l'appareil → Options pour les développeurs : activez le **Débogage USB**.
 3. Sur une NVIDIA SHIELD, activez aussi le **Débogage réseau** dans le même menu : il affiche l'adresse à
-   utiliser. Sur une Chromecast avec Google TV et la plupart des box, le débogage USB ouvre le port 5555 sur le
-   réseau.
+   utiliser. Sur une Chromecast avec Google TV, une Freebox Player POP et la plupart des box, le débogage USB
+   ouvre le port 5555 sur le réseau.
 
 Certains appareils Android 11+ ne proposent que le « Débogage sans fil » (code d'appairage, port aléatoire) : ce
 mode n'est pas pris en charge. Sur un tel appareil, lancez une fois `adb tcpip 5555` depuis un ordinateur qui y
@@ -109,8 +109,10 @@ Chaque TV ou box est un appareil, nommé d'après son modèle (vous pouvez le re
 | Volume +, Volume -, Muet                         | Boutons TV          | les touches de volume (sur une box, transmises à la TV par HDMI-CEC)                                  |
 
 La liste **Application** contient les applications installées qui s'ouvrent depuis l'écran d'accueil, avec leur
-nom pour les plus courantes (Netflix, YouTube, Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Spotify,
-Deezer, Plex, Kodi, VLC…) et le nom de paquet pour les autres. Elle est relue toutes les six heures.
+nom pour les plus courantes (Netflix, YouTube, Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Free TV,
+TF1+, M6+, Spotify, Deezer, Plex, Kodi, VLC…) et le nom de paquet pour les autres. Une application installée sous
+deux paquets n'y figure qu'une fois (par exemple l'écran d'accueil d'une Freebox Player POP, qui a aussi celui de
+Google). Elle est relue toutes les six heures.
 
 ### Rafraîchissement
 
@@ -166,6 +168,18 @@ Assistant en propose une ; cette intégration non.
   d'information sur YouTube.
 - **Coucher des enfants** : quand YouTube Kids passe à l'écran de la TV des enfants après 21 h, envoyez un
   message aux parents, ou mettez la TV en veille.
+
+## Freebox Player POP
+
+La Freebox Player POP est une box Android TV 10. Vérifié sur une vraie Pop :
+
+- **Free TV** (anciennement OQEE) figure sous son nom dans la liste **Application** et dans l'action de scène
+  **Ouvrir une application sur la TV**. TF1+, M6+ et RMC BFM Play aussi, dans leur version Free, si vous les
+  avez installées.
+- Pour ouvrir Free TV depuis le tableau de bord, ajoutez une boîte **Appareils** avec la fonctionnalité
+  **Application** de la Pop : le widget n'a que des touches.
+- **Écran d'accueil** est celui de Free : la touche Accueil y ramène.
+- En veille, la Pop quitte le réseau : Gladys l'affiche éteinte et ne peut pas la rallumer.
 
 ## Dépannage
 

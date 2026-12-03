@@ -1,8 +1,8 @@
 # Android TV / Fire TV (ADB) for Gladys Assistant
 
 An external integration for [Gladys Assistant](https://gladysassistant.com) that controls **Android TV, Google
-TV, NVIDIA SHIELD, Android boxes and Amazon Fire TV** over the local network with **ADB** (the Android Debug
-Bridge, network debugging on port 5555). No cloud, no account, nothing installed on the device.
+TV, NVIDIA SHIELD, Freebox Player POP, Android boxes and Amazon Fire TV** over the local network with **ADB** (the
+Android Debug Bridge, network debugging on port 5555). No cloud, no account, nothing installed on the device.
 
 > **Developed without the hardware: feedback welcome.** The integration is built and tested against simulated
 > devices answering in the formats of real ones (collected from the Home Assistant libraries and the Android
@@ -18,7 +18,7 @@ which application is on screen. Both can run side by side.
 - **One device per TV or box**, identified by its serial number (else its MAC address), added by IP address:
   - **Power**: screen on or in standby (screensaver counted as on); waking up and putting to sleep.
   - **Application**: the application on screen, with a readable name for the common ones (Netflix, YouTube,
-    Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Spotify, Plex, Kodi, VLC…); choosing another one in
+    Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Free TV, TF1+, M6+, Spotify, Plex, Kodi, VLC…); choosing another one in
     the list opens it.
   - **Playback state**: playing, paused, stopped, nothing playing, screensaver, standby (from
     `dumpsys media_session`).
@@ -37,7 +37,8 @@ and a scene is editable by every Gladys administrator. Home Assistant's `android
 
 ## Requirements
 
-- Gladys Assistant **5.1.0** or later (widgets, scene triggers and actions).
+- Gladys Assistant **5.3.0** or later (search keywords of the catalog; 5.1.0 for widgets, scene triggers and
+  actions).
 - The device on the same local network, with a fixed IP address, developer options and **network debugging**
   enabled (Fire TV: _ADB debugging_). Android 11+ _wireless debugging_ (pairing code) is not supported.
 
@@ -145,5 +146,5 @@ in the manifest (with the `docker_image` tag) must be bumped and committed befor
 
 [Apache-2.0](LICENSE).
 
-This integration is not affiliated with Google, Amazon or NVIDIA. Android, Google TV, Fire TV and SHIELD are
-trademarks of their owners.
+This integration is not affiliated with Google, Amazon, NVIDIA or Free. Android, Google TV, Fire TV, SHIELD and
+Freebox are trademarks of their owners.

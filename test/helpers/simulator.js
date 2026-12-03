@@ -76,7 +76,8 @@ function audioLines(profile, state) {
     lines.push('   Muted Internally: false');
   }
   lines.push('   Min: 0', `   Max: ${max}`);
-  if (layout === 'android11') {
+  // Android 10 (Freebox Player POP) already prints streamVolume, not Muted Internally.
+  if (layout === 'android11' || layout === 'android10') {
     lines.push(`   streamVolume:${index}`);
   }
   lines.push(
