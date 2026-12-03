@@ -45,7 +45,8 @@ and a scene is editable by every Gladys administrator. Home Assistant's `android
 
 1. In Gladys: **Integrations → Install from GitHub**, with `https://github.com/guim31/gladys-androidtv-adb`
    (or from the catalog once it is published there).
-2. **Configuration**: type the IP address of each TV or box, save.
+2. **Configuration**: type the IP address of each TV or box, save. Or run **Search the network for devices and
+   connect them**: the devices announcing network debugging over mDNS are added and connected.
 3. On the TV, accept **"Allow USB debugging?"** and tick **"Always allow from this computer"**. Missed it? Run
    the **Connect the devices** action with the screen on.
 4. **Discovery**: add the devices.
@@ -73,11 +74,13 @@ Integration container ──TCP 5555 (ADB: CNXN, AUTH with its RSA key, shell st
   external device), with `onPoll` as a fallback. It publishes only the values that change, plus a heartbeat every
   six hours.
 - The "Allow debugging?" prompt is opened by the first connection after a start or a configuration change, then
-  only by the _Connect the devices_ action, never in a loop.
-- No mDNS discovery: adbd can announce `_adb._tcp` (and `_adb-tls-connect._tcp` for Android 11 wireless
-  debugging, TLS pairing, not supported here), but whether the network debugging switches of TV devices
-  announce it could not be checked without hardware, and the announcement carries no more than the address the
-  user types anyway. Mediated discovery can be added once a real device shows it.
+  only by the _Connect the devices_ and _Search the network_ actions, never in a loop.
+- **Mediated mDNS discovery** ([`src/search.js`](src/search.js)), for the _Search the network_ action only: the
+  container sits on a bridge network and never hears mDNS, so the core browses `_adb._tcp` for it (manifest
+  `network_discovery`, 5 s). A Freebox Player POP announces it once network debugging is on (instance
+  `adb-<serial>`, port 5555); other models are not checked yet, so the typed addresses stay the way in. The new
+  addresses are appended to the typed field (`setConfig`; Gladys sends no config-updated echo, so the hub applies
+  it), then every device is connected as by _Connect the devices_.
 
 ## Limitations
 

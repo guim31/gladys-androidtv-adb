@@ -80,6 +80,11 @@ In Gladys: Integrationen → Android TV / Fire TV (ADB) → Konfiguration.
 
 Speichere und füge die Geräte dann im Reiter **Entdecken** hinzu.
 
+Ohne die Adresse startest du unten in der Konfiguration **Geräte im Netzwerk suchen und verbinden**: Gladys sucht
+die Geräte, die ihr Netzwerk-Debugging ankündigen, fügt ihre Adressen der Liste hinzu und verbindet sie (die
+Anfrage erscheint auf dem Bildschirm, wie bei einer eingegebenen Adresse). Ein Freebox Player POP kündigt sich so
+an; ein Gerät, das sich nicht ankündigt, gibst du weiter von Hand ein.
+
 ### Gladys auf dem Gerät erlauben
 
 Bei der ersten Verbindung fragt der Bildschirm des Geräts **„USB-Debugging zulassen?“** mit dem Fingerabdruck
@@ -196,8 +201,8 @@ aufheben“.
 
 - Ohne die Hardware entwickelt: Die Formate der Geräteantworten stammen aus den Bibliotheken von Home Assistant
   und den Android-Quellen und unterscheiden sich je nach Modell und Version. Rückmeldungen sind willkommen.
-- Keine automatische Erkennung: Die Geräte kündigen ihren Netzwerk-Debugging-Port nicht zuverlässig an, und die
-  Integration kann das lokale Netzwerk nicht selbst abhören. Gib die Adressen ein.
+- Die Suche im Netzwerk findet nur Geräte, die ihr Netzwerk-Debugging ankündigen (mDNS `_adb._tcp`): Die
+  anderen gibst du ein.
 - Ein Gerät, dessen Netzwerk im Standby schläft, kann Gladys nicht einschalten.
 - Der Wiedergabestatus hängt davon ab, ob die App ihn veröffentlicht (Netflix, YouTube, Plex, Spotify, VLC ja;
   manche nicht).
@@ -214,3 +219,5 @@ aufheben“.
   Android-Version, installierte Apps.
 - Die Integration sendet nur die hier beschriebenen festen Befehle, liest den Zustand des Geräts und liest nie
   deine Dateien. Der gesamte Verkehr bleibt in deinem lokalen Netzwerk.
+- Die Suche im Netzwerk lässt Gladys fünf Sekunden lang die mDNS-Ankündigungen `_adb._tcp` abhören, nur wenn du
+  sie startest.

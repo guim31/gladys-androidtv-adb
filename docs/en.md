@@ -76,6 +76,11 @@ In Gladys: Integrations → Android TV / Fire TV (ADB) → Configuration.
 
 Save, then add the devices from the **Discovery** tab.
 
+Without the address, run **Search the network for devices and connect them** at the bottom of the Configuration
+screen: Gladys looks for the devices announcing their network debugging, adds their addresses to the list and
+connects them (the prompt shows on the screen, as for a typed address). A Freebox Player POP announces itself
+this way; a device that does not is still typed in.
+
 ### Allowing Gladys on the device
 
 At the first connection, the screen of the device asks **"Allow USB debugging?"** with the fingerprint of the
@@ -184,8 +189,8 @@ To remove the authorization of Gladys from a device: Developer options → "Revo
 
 - Developed without the hardware: the formats of the device answers come from the Home Assistant libraries and
   the Android sources, and differ across models and versions. Feedback welcome.
-- No automatic discovery: the devices do not announce their network debugging port reliably, and the
-  integration cannot listen to the local network by itself. Type the addresses.
+- The network search only finds the devices announcing their network debugging (mDNS `_adb._tcp`): type the
+  others.
 - A device whose network sleeps in standby cannot be turned on by Gladys.
 - The playback state depends on the application publishing it (Netflix, YouTube, Plex, Spotify, VLC do; some
   do not).
@@ -201,3 +206,5 @@ To remove the authorization of Gladys from a device: Developer options → "Revo
   Android version, installed applications.
 - The integration only sends the fixed commands described here, reads the state of the device and never reads
   your files. All traffic stays on your local network.
+- The network search asks Gladys to listen to the `_adb._tcp` mDNS announcements for five seconds, only when you
+  run it.

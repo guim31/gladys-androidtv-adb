@@ -45,6 +45,7 @@ src/scenes.js                     scene action handlers (manifest `scene_actions
 src/widgets.js                    "ADB remote" dashboard widget (manifest `widgets`)
 src/i18n.js                       every text produced by the code, in en/fr/de/es
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
+src/search.js                     "Search the network": mDNS _adb._tcp results (via the core) -> addresses
 src/store.js                      /data/adbkey (private key), /data/androidtv-adb.json (known devices)
 src/issues.js                     deduplicated problem logs (one line when it starts, one when it ends)
 scripts/probe.mjs                 reads a real device from a computer, changes nothing (`--raw` for fixtures)
@@ -295,8 +296,12 @@ premier test sur la NVIDIA SHIELD (`node scripts/probe.mjs <ip> --raw`).
 - Le lancement passe par `monkey -p <paquet> -c <catégorie> 1` (python-androidtv) : `LEANBACK_LAUNCHER` sur
   Android TV, `LAUNCHER` d'abord sur Fire TV ; succès = « Events injected: 1 ». Les paquets du lanceur
   (`home`) sont ouverts par la touche Accueil.
-- Pas de découverte mDNS : adbd peut annoncer `_adb._tcp`, mais rien ne prouve que les interrupteurs
-  « Débogage réseau » des TV l'annoncent. À tester sur la SHIELD avant d'ajouter une découverte médiée.
+- Découverte mDNS médiée (`network_discovery`, `src/search.js`) pour l'action « Rechercher les appareils » : une
+  Freebox Player POP annonce `_adb._tcp` dès le débogage activé (instance `adb-<numéro de série>`, hôte
+  `Android.local`, port 5555), à côté de `_androidtvremote2._tcp` et `_googlecast._tcp`. Pas encore vérifié sur
+  la SHIELD ni sur Fire TV : la saisie des adresses reste. Le cœur fusionne les adresses de deux appareils au même
+  nom d'hôte (`Android.local`) : on garde l'union des IPv4. `setConfig` ne renvoie pas de `config-updated` : le
+  hub applique lui-même la nouvelle liste.
 
 **Côté Gladys**
 

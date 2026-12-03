@@ -82,6 +82,11 @@ Dans Gladys : Intégrations → Android TV / Fire TV (ADB) → Configuration.
 
 Enregistrez, puis ajoutez les appareils depuis l'onglet **Découverte**.
 
+Sans connaître l'adresse, lancez **Rechercher les appareils sur le réseau et les connecter** en bas de l'écran
+Configuration : Gladys cherche les appareils qui annoncent leur débogage réseau, ajoute leurs adresses à la liste
+et les connecte (la demande s'affiche à l'écran, comme pour une adresse saisie). Une Freebox Player POP s'annonce
+ainsi ; un appareil qui ne s'annonce pas reste à saisir.
+
 ### Autoriser Gladys sur l'appareil
 
 À la première connexion, l'écran de l'appareil demande **« Autoriser le débogage USB ? »** avec l'empreinte de
@@ -196,8 +201,8 @@ autorisations de débogage USB ».
 - Développée sans le matériel : les formats des réponses des appareils viennent des bibliothèques de Home
   Assistant et des sources d'Android, et varient selon les modèles et les versions. Vos retours sont les
   bienvenus.
-- Pas de découverte automatique : les appareils n'annoncent pas leur port de débogage réseau de façon fiable,
-  et l'intégration ne peut pas écouter le réseau local par elle-même. Saisissez les adresses.
+- La recherche sur le réseau ne trouve que les appareils qui annoncent leur débogage réseau (mDNS `_adb._tcp`) :
+  saisissez les autres.
 - Un appareil dont le réseau dort en veille ne peut pas être allumé par Gladys.
 - L'état de lecture dépend de l'application qui le publie (Netflix, YouTube, Plex, Spotify, VLC oui ; certaines
   non).
@@ -214,3 +219,5 @@ autorisations de débogage USB ».
   version d'Android, applications installées.
 - L'intégration n'envoie que les commandes fixes décrites ici, lit l'état de l'appareil et ne lit jamais vos
   fichiers. Tout le trafic reste sur votre réseau local.
+- La recherche sur le réseau demande à Gladys d'écouter les annonces mDNS `_adb._tcp` pendant cinq secondes,
+  seulement quand vous la lancez.

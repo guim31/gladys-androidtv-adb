@@ -81,6 +81,11 @@ En Gladys: Integraciones → Android TV / Fire TV (ADB) → Configuración.
 
 Guarde y añada después los dispositivos desde la pestaña **Descubrir**.
 
+Sin la dirección, ejecute **Buscar los dispositivos en la red y conectarlos** al final de la pantalla
+Configuración: Gladys busca los dispositivos que anuncian su depuración por red, añade sus direcciones a la lista
+y los conecta (la solicitud aparece en la pantalla, como para una dirección introducida). Un Freebox Player POP
+se anuncia así; un dispositivo que no se anuncia se sigue introduciendo a mano.
+
 ### Autorizar a Gladys en el dispositivo
 
 En la primera conexión, la pantalla del dispositivo pregunta **«¿Permitir la depuración USB?»** con la huella de
@@ -193,8 +198,8 @@ autorizaciones de depuración USB».
 
 - Desarrollada sin el hardware: los formatos de las respuestas de los dispositivos proceden de las bibliotecas de
   Home Assistant y de las fuentes de Android, y varían según modelos y versiones. Sus comentarios son bienvenidos.
-- Sin descubrimiento automático: los dispositivos no anuncian su puerto de depuración por red de forma fiable, y
-  la integración no puede escuchar la red local por sí misma. Introduzca las direcciones.
+- La búsqueda en la red solo encuentra los dispositivos que anuncian su depuración por red (mDNS `_adb._tcp`):
+  introduzca los demás.
 - Gladys no puede encender un dispositivo cuya red duerme en espera.
 - El estado de reproducción depende de que la aplicación lo publique (Netflix, YouTube, Plex, Spotify, VLC sí;
   algunas no).
@@ -211,3 +216,5 @@ autorizaciones de depuración USB».
   modelo, versión de Android, aplicaciones instaladas.
 - La integración solo envía los comandos fijos descritos aquí, lee el estado del dispositivo y nunca lee sus
   archivos. Todo el tráfico se queda en su red local.
+- La búsqueda en la red pide a Gladys que escuche los anuncios mDNS `_adb._tcp` durante cinco segundos, solo
+  cuando usted la ejecuta.

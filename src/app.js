@@ -11,7 +11,7 @@ import { SCENE_ACTIONS } from './scenes.js';
 import { Store } from './store.js';
 import { WIDGETS } from './widgets.js';
 
-export const ACTION_KEYS = ['connect'];
+export const ACTION_KEYS = ['search', 'connect'];
 
 /**
  * @param {object} gladys GladysIntegration (or createFakeGladys())
@@ -50,6 +50,12 @@ export function registerHandlers(gladys, options = {}) {
   gladys.onDeviceCreated((device) => hub.deviceCreated(device));
   // The SDK forgets the states of an updated device: send them again.
   gladys.onDeviceUpdated((device) => hub.deviceCreated(device));
+
+  gladys.onAction('search', async () => {
+    await loaded;
+    logger.info('Action: search the network');
+    return hub.searchNetwork();
+  });
 
   gladys.onAction('connect', async () => {
     await loaded;

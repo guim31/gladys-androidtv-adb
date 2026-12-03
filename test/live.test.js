@@ -12,7 +12,7 @@ import { join } from 'node:path';
 import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
 import { HEARTBEAT_MS } from '../src/hub.js';
 import { registerHandlers } from '../src/app.js';
-import { CONNECT_TEXT } from '../src/i18n.js';
+import { CONNECT_TEXT, SEARCH_TEXT } from '../src/i18n.js';
 import { BRAVIA, CHROMECAST, FIRE_TV, SHIELD } from './fixtures/devices.js';
 import { createWorld, recordingLogger } from './helpers/world.js';
 import { closedPort } from './helpers/fakeAdbd.js';
@@ -239,6 +239,59 @@ test('"Connect the devices" without any address fails in the language of the use
   assert.equal(ack.success, false, 'red, not green');
   assert.deepEqual(ack.error, CONNECT_TEXT.none);
   assert.match(ack.error.fr, /Saisissez l'adresse IP/);
+});
+
+/** What the core answers to an mdns scan for these simulated devices. */
+const announced = (devices) => ({
+  mdns: devices.map(({ adbd }) => ({
+    name: `adb-${adbd.port}._adb._tcp.local`,
+    host: 'Android.local',
+    addresses: [adbd.host, 'fe80::1'],
+    port: adbd.port,
+    txt: [],
+  })),
+});
+
+test('"Search the network" adds the devices found, keeps what was typed, and connects', async (t) => {
+  const world = await createWorld(t, {
+    create: false,
+    config: { hosts: '300.1.2.3' },
+    scanResults: announced,
+  });
+  const [{ adbd }] = world.devices;
+  assert.equal(world.gladys.fake.discoveredDevices.length, 0);
+
+  const ack = await world.gladys.fake.action('search', {});
+  assert.equal(ack.success, true, JSON.stringify(ack.error));
+  // Appended to the typed text, the mistake included: the user still sees it.
+  assert.equal(world.gladys.fake.config.hosts, `300.1.2.3, ${adbd.address}`);
+  assert.match(ack.data.message.fr, /Ajouté à la configuration : 127\.0\.0\.1:\d+\./);
+  assert.match(ack.data.message.fr, /connecté à NVIDIA SHIELD Android TV/);
+  assert.equal(adbd.prompts, 1, 'the prompt shows once');
+  assert.equal(world.gladys.fake.discoveredDevices.length, 1);
+
+  // Found again: already there, nothing added, no new prompt.
+  const again = await world.gladys.fake.action('search', {});
+  assert.equal(again.success, true);
+  assert.match(again.data.message.de, /bereits in der Konfiguration/);
+  assert.equal(world.gladys.fake.config.hosts, `300.1.2.3, ${adbd.address}`);
+  assert.equal(adbd.prompts, 1);
+});
+
+test('"Search the network" finding nothing, or refused, fails in red', async (t) => {
+  const world = await createWorld(t, { config: { hosts: '' } });
+  const ack = await world.gladys.fake.action('search', {});
+  assert.equal(ack.success, false);
+  assert.deepEqual(ack.error, SEARCH_TEXT.none);
+  assert.equal(world.gladys.fake.config.hosts, '');
+
+  // An older core, or a scan already running: the reason, and the typed way.
+  world.gladys.scanNetwork = async () => {
+    throw new Error('409 scan in progress');
+  };
+  const refused = await world.gladys.fake.action('search', {});
+  assert.equal(refused.success, false);
+  assert.match(refused.error.fr, /a échoué \(409 scan in progress\)\. Saisissez/);
 });
 
 test('commands: power, application, volume and keys', async (t) => {
