@@ -10,6 +10,22 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- Readable names for Free TV, TF1+, M6+, RMC BFM Play, Okoo, TuneIn Radio and Radioplayer, and for packages
+  seen on a Freebox Player POP (its home screen, the Freebox launcher of Disney+, the Android TV builds of Apple
+  TV and Paramount+), in the **Application** list and in the scene action and trigger lists. An application
+  installed under two packages (the home screen of a Freebox Player POP, which also holds Google's) shows once
+  in the **Application** list.
+- Documentation: a **Freebox Player POP** section (Free TV, its home screen, standby), and the POP named next
+  to the NVIDIA SHIELD.
+
+### Fixed
+
+- **Connect the devices** shows its message in red, in the language of the user,
+  when no address is typed or when a device could not be connected, instead of
+  in green as a success.
+
 ## [1.0.1] - 2026-10-13
 
 ### Added
