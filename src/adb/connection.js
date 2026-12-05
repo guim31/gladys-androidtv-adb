@@ -311,3 +311,43 @@ export class AdbConnection {
     this.fail(new AdbError('CLOSED', `${this.where()}: closed`));
   }
 }
+
+/**
+ * Whether adbd answers at this address: the CNXN of a host, answered by AUTH
+ * (or by CNXN when the device asks for no key). Nothing is sent after that,
+ * so no prompt opens on the screen. A closed port, a silent one or another
+ * protocol (a Chromecast, a TV with debugging off) is a no.
+ * @param {{ host: string, port: number }} address
+ * @param {{ timeoutMs?: number }} [options]
+ * @returns {Promise<boolean>}
+ */
+export function answersAdb({ host, port }, { timeoutMs = 3000 } = {}) {
+  return new Promise((resolve) => {
+    const reader = new PacketReader();
+    const socket = net.connect({ host, port });
+    let timer = null;
+    const finish = (answer) => {
+      clearTimeout(timer);
+      socket.destroy();
+      resolve(answer);
+    };
+    timer = setTimeout(() => finish(false), timeoutMs);
+    socket.on('connect', () =>
+      socket.write(encodePacket(COMMANDS.CNXN, VERSION, MAX_DATA, 'host::\0')),
+    );
+    socket.on('data', (chunk) => {
+      let packets;
+      try {
+        packets = reader.push(chunk);
+      } catch {
+        finish(false);
+        return;
+      }
+      if (packets.length > 0) {
+        finish(packets[0].command === COMMANDS.AUTH || packets[0].command === COMMANDS.CNXN);
+      }
+    });
+    socket.on('error', () => finish(false));
+    socket.on('close', () => finish(false));
+  });
+}

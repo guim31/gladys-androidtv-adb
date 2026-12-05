@@ -10,6 +10,20 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- **Search the network for devices and connect them**: Gladys looks for the devices announcing network debugging
+  (mDNS `_adb._tcp`), adds to the configuration the addresses that answer ADB (checked without sending the key,
+  so without a prompt; 0.x, loopback, link-local, multicast and broadcast addresses left out) and connects them.
+  The message asks to reload the page before saving the configuration, which would otherwise remove them.
+  Checked that a Freebox Player POP announces itself this way; the typed addresses stay the fallback.
+
+### Fixed
+
+- **Connect the devices** shows its message in red, in the language of the user,
+  when no address is typed or when a device could not be connected, instead of
+  in green as a success.
+
 ## [1.0.1] - 2026-10-13
 
 ### Added
