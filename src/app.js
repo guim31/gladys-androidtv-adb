@@ -20,6 +20,7 @@ export const ACTION_KEYS = ['search', 'connect'];
  * @param {boolean} [options.timers] run the reading timers (tests may turn them off)
  * @param {() => number} [options.now]
  * @param {number} [options.promptTimeoutMs] how long the debugging prompt waits for the user
+ * @param {(ip: string) => boolean} [options.keepAddress] the addresses the network search keeps
  * @param {object} [options.logger]
  */
 export function registerHandlers(gladys, options = {}) {
@@ -32,6 +33,7 @@ export function registerHandlers(gladys, options = {}) {
     timers: options.timers ?? true,
     now: options.now,
     promptTimeoutMs: options.promptTimeoutMs,
+    keepAddress: options.keepAddress,
   });
   const loaded = store.load();
   let config = normalizeConfig();

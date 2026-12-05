@@ -46,7 +46,8 @@ and a scene is editable by every Gladys administrator. Home Assistant's `android
 1. In Gladys: **Integrations → Install from GitHub**, with `https://github.com/guim31/gladys-androidtv-adb`
    (or from the catalog once it is published there).
 2. **Configuration**: type the IP address of each TV or box, save. Or run **Search the network for devices and
-   connect them**: the devices announcing network debugging over mDNS are added and connected.
+   connect them**: the devices announcing network debugging over mDNS, and answering it, are added and connected
+   (reload the page before saving the configuration).
 3. On the TV, accept **"Allow USB debugging?"** and tick **"Always allow from this computer"**. Missed it? Run
    the **Connect the devices** action with the screen on.
 4. **Discovery**: add the devices.
@@ -78,9 +79,11 @@ Integration container ──TCP 5555 (ADB: CNXN, AUTH with its RSA key, shell st
 - **Mediated mDNS discovery** ([`src/search.js`](src/search.js)), for the _Search the network_ action only: the
   container sits on a bridge network and never hears mDNS, so the core browses `_adb._tcp` for it (manifest
   `network_discovery`, 5 s). A Freebox Player POP announces it once network debugging is on (instance
-  `adb-<serial>`, port 5555); other models are not checked yet, so the typed addresses stay the way in. The new
-  addresses are appended to the typed field (`setConfig`; Gladys sends no config-updated echo, so the hub applies
-  it), then every device is connected as by _Connect the devices_.
+  `adb-<serial>`, port 5555); other models are not checked yet, so the typed addresses stay the way in. The core
+  resolves each announcement by host name, and many devices are called `Android.local`: only the addresses that
+  answer a CNXN (`answersAdb`, no key sent, so no prompt) are kept. They are appended to the typed field
+  (`setConfig`; Gladys sends no config-updated echo, so the hub applies it, and the open Configuration screen is
+  not refreshed: the message asks to reload it), then every device is connected as by _Connect the devices_.
 
 ## Limitations
 

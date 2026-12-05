@@ -253,10 +253,24 @@ const announced = (devices) => ({
 });
 
 test('"Search the network" adds the devices found, keeps what was typed, and connects', async (t) => {
+  // Another "Android.local" without network debugging comes along in the
+  // core's answer (resolved by host name): it does not answer ADB.
+  const chromecastPort = await closedPort();
   const world = await createWorld(t, {
     create: false,
     config: { hosts: '300.1.2.3' },
-    scanResults: announced,
+    scanResults: (devices) => ({
+      mdns: [
+        ...announced(devices).mdns,
+        {
+          name: 'adb-F0000000000C._adb._tcp.local',
+          host: 'Android.local',
+          addresses: ['127.0.0.1'],
+          port: chromecastPort,
+          txt: [],
+        },
+      ],
+    }),
   });
   const [{ adbd }] = world.devices;
   assert.equal(world.gladys.fake.discoveredDevices.length, 0);
@@ -265,7 +279,11 @@ test('"Search the network" adds the devices found, keeps what was typed, and con
   assert.equal(ack.success, true, JSON.stringify(ack.error));
   // Appended to the typed text, the mistake included: the user still sees it.
   assert.equal(world.gladys.fake.config.hosts, `300.1.2.3, ${adbd.address}`);
+  assert.match(ack.data.message.fr, /Trouvé sur le réseau : 127\.0\.0\.1:\d+\./);
   assert.match(ack.data.message.fr, /Ajouté à la configuration : 127\.0\.0\.1:\d+\./);
+  assert.doesNotMatch(ack.data.message.fr, new RegExp(`:${chromecastPort}\\b`));
+  // The open Configuration screen still holds the old list.
+  assert.match(ack.data.message.fr, /Rechargez la page avant d'enregistrer la configuration/);
   assert.match(ack.data.message.fr, /connecté à NVIDIA SHIELD Android TV/);
   assert.equal(adbd.prompts, 1, 'the prompt shows once');
   assert.equal(world.gladys.fake.discoveredDevices.length, 1);
@@ -274,6 +292,7 @@ test('"Search the network" adds the devices found, keeps what was typed, and con
   const again = await world.gladys.fake.action('search', {});
   assert.equal(again.success, true);
   assert.match(again.data.message.de, /bereits in der Konfiguration/);
+  assert.doesNotMatch(again.data.message.de, /Lade die Seite neu/);
   assert.equal(world.gladys.fake.config.hosts, `300.1.2.3, ${adbd.address}`);
   assert.equal(adbd.prompts, 1);
 });
@@ -283,6 +302,22 @@ test('"Search the network" finding nothing, or refused, fails in red', async (t)
   const ack = await world.gladys.fake.action('search', {});
   assert.equal(ack.success, false);
   assert.deepEqual(ack.error, SEARCH_TEXT.none);
+  assert.equal(world.gladys.fake.config.hosts, '');
+
+  // Announced, but nothing answers ADB there: the same as nothing found.
+  const port = await closedPort();
+  world.gladys.scanNetwork = async () => [
+    {
+      name: 'adb-x._adb._tcp.local',
+      host: 'Android.local',
+      addresses: ['127.0.0.1'],
+      port,
+      txt: [],
+    },
+  ];
+  const silent = await world.gladys.fake.action('search', {});
+  assert.equal(silent.success, false);
+  assert.deepEqual(silent.error, SEARCH_TEXT.none);
   assert.equal(world.gladys.fake.config.hosts, '');
 
   // An older core, or a scan already running: the reason, and the typed way.

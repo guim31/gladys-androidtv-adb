@@ -117,12 +117,17 @@ export const SEARCH_TEXT = {
     de: 'Kein Gerät im lokalen Netzwerk meldet Netzwerk-Debugging. Prüfe, ob das Debugging auf dem Gerät aktiv ist, oder gib seine Adresse ein.',
     es: 'Ningún dispositivo anuncia la depuración por red en la red local. Compruebe que la depuración esté activada en el dispositivo o introduzca su dirección.',
   },
+  // The Configuration screen keeps the list it loaded: saving it as it is
+  // would remove the addresses just added (Gladys does not refresh it).
   added: {
-    en: (found, added) => `Found on the network: ${found}. Added to the configuration: ${added}.`,
-    fr: (found, added) => `Trouvé sur le réseau : ${found}. Ajouté à la configuration : ${added}.`,
+    en: (found, added) =>
+      `Found on the network: ${found}. Added to the configuration: ${added}. Reload the page before you save the configuration, or these addresses will be removed.`,
+    fr: (found, added) =>
+      `Trouvé sur le réseau : ${found}. Ajouté à la configuration : ${added}. Rechargez la page avant d'enregistrer la configuration, sinon ces adresses seront retirées.`,
     de: (found, added) =>
-      `Im Netzwerk gefunden: ${found}. Zur Konfiguration hinzugefügt: ${added}.`,
-    es: (found, added) => `Encontrado en la red: ${found}. Añadido a la configuración: ${added}.`,
+      `Im Netzwerk gefunden: ${found}. Zur Konfiguration hinzugefügt: ${added}. Lade die Seite neu, bevor du die Konfiguration speicherst, sonst werden diese Adressen wieder entfernt.`,
+    es: (found, added) =>
+      `Encontrado en la red: ${found}. Añadido a la configuración: ${added}. Recargue la página antes de guardar la configuración; si no, se quitarán estas direcciones.`,
   },
   known: {
     en: (found) => `Found on the network: ${found}, already in the configuration.`,

@@ -77,9 +77,10 @@ In Gladys: Integrations → Android TV / Fire TV (ADB) → Configuration.
 Save, then add the devices from the **Discovery** tab.
 
 Without the address, run **Search the network for devices and connect them** at the bottom of the Configuration
-screen: Gladys looks for the devices announcing their network debugging, adds their addresses to the list and
-connects them (the prompt shows on the screen, as for a typed address). A Freebox Player POP announces itself
-this way; a device that does not is still typed in.
+screen: Gladys looks for the devices announcing their network debugging, adds to the list the addresses that answer
+it, and connects them (the prompt shows on the screen, as for a typed address). Then reload the page before you
+save the configuration: the screen still shows the old list, and saving it would remove the addresses added. A
+Freebox Player POP announces itself this way; a device that does not is still typed in.
 
 ### Allowing Gladys on the device
 
@@ -207,4 +208,4 @@ To remove the authorization of Gladys from a device: Developer options → "Revo
 - The integration only sends the fixed commands described here, reads the state of the device and never reads
   your files. All traffic stays on your local network.
 - The network search asks Gladys to listen to the `_adb._tcp` mDNS announcements for five seconds, only when you
-  run it.
+  run it, then checks that each address announced answers network debugging, without sending the key (no prompt).

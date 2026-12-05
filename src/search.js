@@ -18,23 +18,47 @@ export const ADB_SERVICE = '_adb._tcp';
 /** How long the core listens for the answers (the core accepts 1 to 30 s). */
 export const SEARCH_SECONDS = 5;
 
+/** How long an announced address has to answer ADB before it is left out. */
+export const PROBE_MS = 3000;
+
 const IPV4 = /^\d{1,3}(\.\d{1,3}){3}$/;
+
+/**
+ * Whether an IPv4 address can be a device on the local network: not 0.x, not
+ * loopback (127.x), not link-local (169.254.x), not multicast (224.x to
+ * 239.x), not reserved or broadcast (240.x to 255.255.255.255).
+ * @param {string} ip
+ */
+export function isDeviceAddress(ip) {
+  if (typeof ip !== 'string' || !IPV4.test(ip)) {
+    return false;
+  }
+  const [a, b, ...rest] = ip.split('.').map(Number);
+  if ([a, b, ...rest].some((octet) => octet > 255)) {
+    return false;
+  }
+  return a !== 0 && a !== 127 && !(a === 169 && b === 254) && a < 224;
+}
 
 /**
  * The addresses of the raw mDNS results of the core
  * ([{ name, host, addresses, port, txt }]), as typed in the configuration:
- * IPv4 only, the port only when it is not 5555, each address once. Devices
- * sharing a host name ("Android.local") get each other's addresses from the
- * core: the union is still the right list.
+ * device IPv4 addresses only, the port only when it is not 5555, each
+ * address once. The core resolves each announcement by its host name, and
+ * many Android devices are called "Android.local": the list may hold devices
+ * without network debugging (a Chromecast, a TV with debugging off). The hub
+ * keeps only the addresses that answer ADB (answersAdb).
  * @param {unknown} results
+ * @param {{ keep?: (ip: string) => boolean }} [options] which addresses to
+ * keep (isDeviceAddress; the tests' fake devices listen on 127.0.0.1)
  * @returns {{ host: string, port: number, address: string }[]}
  */
-export function hostsFromMdns(results) {
+export function hostsFromMdns(results, { keep = isDeviceAddress } = {}) {
   const texts = [];
   for (const result of Array.isArray(results) ? results : []) {
     const port = Number.isInteger(result?.port) ? result.port : DEFAULT_PORT;
     for (const ip of Array.isArray(result?.addresses) ? result.addresses : []) {
-      if (typeof ip === 'string' && IPV4.test(ip)) {
+      if (typeof ip === 'string' && IPV4.test(ip) && keep(ip)) {
         texts.push(port === DEFAULT_PORT ? ip : `${ip}:${port}`);
       }
     }

@@ -81,9 +81,11 @@ In Gladys: Integrationen → Android TV / Fire TV (ADB) → Konfiguration.
 Speichere und füge die Geräte dann im Reiter **Entdecken** hinzu.
 
 Ohne die Adresse startest du unten in der Konfiguration **Geräte im Netzwerk suchen und verbinden**: Gladys sucht
-die Geräte, die ihr Netzwerk-Debugging ankündigen, fügt ihre Adressen der Liste hinzu und verbindet sie (die
-Anfrage erscheint auf dem Bildschirm, wie bei einer eingegebenen Adresse). Ein Freebox Player POP kündigt sich so
-an; ein Gerät, das sich nicht ankündigt, gibst du weiter von Hand ein.
+die Geräte, die ihr Netzwerk-Debugging ankündigen, fügt der Liste die Adressen hinzu, die darauf antworten, und
+verbindet sie (die Anfrage erscheint auf dem Bildschirm, wie bei einer eingegebenen Adresse). Lade danach die Seite
+neu, bevor du die Konfiguration speicherst: Der Bildschirm zeigt noch die alte Liste, und sie zu speichern würde
+die hinzugefügten Adressen entfernen. Ein Freebox Player POP kündigt sich so an; ein Gerät, das sich nicht
+ankündigt, gibst du weiter von Hand ein.
 
 ### Gladys auf dem Gerät erlauben
 
@@ -219,5 +221,6 @@ aufheben“.
   Android-Version, installierte Apps.
 - Die Integration sendet nur die hier beschriebenen festen Befehle, liest den Zustand des Geräts und liest nie
   deine Dateien. Der gesamte Verkehr bleibt in deinem lokalen Netzwerk.
-- Die Suche im Netzwerk lässt Gladys fünf Sekunden lang die mDNS-Ankündigungen `_adb._tcp` abhören, nur wenn du
-  sie startest.
+- Die Suche im Netzwerk lässt Gladys fünf Sekunden lang die mDNS-Ankündigungen `_adb._tcp` abhören, nur wenn du sie
+  startest, und prüft dann, ob jede angekündigte Adresse auf das Netzwerk-Debugging antwortet, ohne den Schlüssel
+  zu senden (keine Anfrage auf dem Bildschirm).

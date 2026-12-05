@@ -72,7 +72,14 @@ export async function createWorld(t, options = {}) {
     scanResults: scanResults(devices),
   });
   // The user answers the prompt within a second, or never.
-  const app = registerHandlers(gladys, { dataDir, timers, logger, promptTimeoutMs: 1000 });
+  // The fake devices listen on 127.0.0.1, which the network search drops.
+  const app = registerHandlers(gladys, {
+    dataDir,
+    timers,
+    logger,
+    promptTimeoutMs: 1000,
+    keepAddress: () => true,
+  });
   t.after(async () => {
     await app.stop();
     await Promise.all(devices.map((d) => d.adbd.close()));

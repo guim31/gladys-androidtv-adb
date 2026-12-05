@@ -299,9 +299,13 @@ premier test sur la NVIDIA SHIELD (`node scripts/probe.mjs <ip> --raw`).
 - Découverte mDNS médiée (`network_discovery`, `src/search.js`) pour l'action « Rechercher les appareils » : une
   Freebox Player POP annonce `_adb._tcp` dès le débogage activé (instance `adb-<numéro de série>`, hôte
   `Android.local`, port 5555), à côté de `_androidtvremote2._tcp` et `_googlecast._tcp`. Pas encore vérifié sur
-  la SHIELD ni sur Fire TV : la saisie des adresses reste. Le cœur fusionne les adresses de deux appareils au même
-  nom d'hôte (`Android.local`) : on garde l'union des IPv4. `setConfig` ne renvoie pas de `config-updated` : le
-  hub applique lui-même la nouvelle liste.
+  la SHIELD ni sur Fire TV : la saisie des adresses reste. Le cœur résout chaque annonce par son nom d'hôte
+  (`Android.local` sur beaucoup d'appareils) : il peut donc rendre l'adresse d'un Chromecast ou d'une TV sans
+  débogage. On ne garde que les IPv4 d'appareil (`isDeviceAddress` : pas de 0.x, 127.x, 169.254.x, multicast ni
+  broadcast) qui répondent à un CNXN (`answersAdb` : AUTH ou CNXN en retour, aucune clé envoyée, donc aucune
+  demande à l'écran). `setConfig` ne renvoie pas de `config-updated` : le hub applique lui-même la nouvelle liste,
+  et l'écran Configuration déjà ouvert garde l'ancienne (le front ne la relit qu'au chargement) : un
+  « Enregistrer » sans recharger retirerait les adresses ajoutées, d'où la phrase « Rechargez la page » du message.
 
 **Côté Gladys**
 

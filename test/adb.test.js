@@ -7,7 +7,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { constants, createPublicKey, publicDecrypt, randomBytes } from 'node:crypto';
-import { AdbConnection } from '../src/adb/connection.js';
+import net from 'node:net';
+import { AdbConnection, answersAdb } from '../src/adb/connection.js';
 import {
   androidPublicKey,
   androidPublicKeyStruct,
@@ -150,6 +151,37 @@ test('nothing listening is UNREACHABLE; a pairing port is TLS_REQUIRED', async (
   t.after(() => device.close());
   const pairing = new AdbConnection({ host: device.host, port: device.port, privateKey: KEY });
   await assert.rejects(pairing.connect(), { code: 'TLS_REQUIRED' });
+});
+
+/** A TCP server on 127.0.0.1 that is not adbd: says `reply` (or nothing) to each client. */
+async function otherServer(t, reply) {
+  const server = net.createServer((socket) => {
+    socket.on('error', () => {});
+    socket.resume(); // reads (and drops) the CNXN, so it sees the client leave
+    if (reply) {
+      socket.end(reply);
+    }
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  return { host: '127.0.0.1', port: server.address().port };
+}
+
+test('answersAdb: adbd says yes without a prompt; anything else says no', async (t) => {
+  const device = await startFakeAdbd({ autoAccept: false });
+  t.after(() => device.close());
+  assert.equal(await answersAdb(device), true);
+  assert.equal(device.prompts, 0, 'only CNXN is sent: no prompt on the screen');
+
+  assert.equal(await answersAdb({ host: '127.0.0.1', port: await closedPort() }), false);
+  const http = await otherServer(t, 'HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\n\r\n');
+  assert.equal(await answersAdb(http), false);
+  const silent = await otherServer(t, null);
+  assert.equal(await answersAdb(silent, { timeoutMs: 200 }), false);
+  // A wireless debugging (TLS) port is not supported by the integration.
+  const pairing = await startFakeAdbd({ tls: true });
+  t.after(() => pairing.close());
+  assert.equal(await answersAdb(pairing), false);
 });
 
 test('a dropped connection fails the running command and calls onClose', async (t) => {
