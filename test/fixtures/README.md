@@ -26,6 +26,11 @@ Where the formats come from:
 | `cmd package query-activities --components`                   | **reconstructed** (one `package/activity` per line): to check; the Sony profile simulates a device without it                                                                             |
 | `monkey` and `am start` answers                               | the strings python-androidtv and Home Assistant users report (`Events injected: 1`, `No activities found to run`, `Error: Activity not started, unable to resolve Intent`)                |
 
+A Freebox Player POP (Android 10) was read for real on 2026-12-03 (`FREEBOX_POP`). It confirms the
+`mResumedActivity` and `ResumedActivity:` lines, the `package=` and `active=` lines of the media sessions,
+`cmd package query-activities --components` (one `package/activity` per line), and `streamVolume:` already on
+Android 10, without `Muted Internally:` (the `android10` audio layout).
+
 The first real test (an NVIDIA SHIELD, after the PR) should replace the reconstructed parts: run
 `node scripts/probe.mjs <ip> --raw`, anonymize the serial number and the MAC addresses, and add the outputs here.
 

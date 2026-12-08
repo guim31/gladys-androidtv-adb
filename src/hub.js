@@ -29,7 +29,14 @@ import {
   stateValues,
   uidFromExternalId,
 } from './devices.js';
-import { CONNECT_TEXT, ERROR_TEXT, STATUS_TEXT, localize, localizedError } from './i18n.js';
+import {
+  ActionFailure,
+  CONNECT_TEXT,
+  ERROR_TEXT,
+  STATUS_TEXT,
+  localize,
+  localizedError,
+} from './i18n.js';
 import { IssueLog } from './issues.js';
 import { appName, findAppByKey, findAppByPackage } from './tv/apps.js';
 import {
@@ -759,13 +766,17 @@ export class Hub {
 
   /**
    * The "Connect the devices" action: connects to every address now, opening
-   * the prompt where the key is unknown, and reports.
+   * the prompt where the key is unknown, and reports. Without an address, or
+   * when a device stays unconnected, the report is a failure: red under the
+   * button instead of green.
    * @returns {Promise<object>} a multi-language message
+   * @throws {ActionFailure} the multi-language report of what went wrong
    */
   async connectAll() {
     if (!this.config || this.config.hosts.length === 0) {
-      return CONNECT_TEXT.none;
+      throw new ActionFailure(CONNECT_TEXT.none);
     }
+    let failed = false;
     const lines = [
       localize((lang) => CONNECT_TEXT.fingerprint[lang](keyFingerprint(this.store.privateKey))),
     ];
@@ -780,6 +791,7 @@ export class Hub {
           const name = defaultName(entry);
           return localize((lang) => CONNECT_TEXT.connected[lang](tv.address, name));
         } catch (err) {
+          failed = true;
           await this.onFailure(tv, err);
           const kind = { unauthorized: 'unauthorized', unreachable: 'unreachable', tls: 'tls' }[
             tv.status
@@ -797,7 +809,12 @@ export class Hub {
     lines.push(...(await Promise.all(reports)), CONNECT_TEXT.scan);
     await this.publishDevices();
     await this.updateConnectionStatus();
-    return localize((lang) => lines.map((line) => line[lang]).join(' '));
+    const report = localize((lang) => lines.map((line) => line[lang]).join(' '));
+    // One device left unconnected is enough to make the action a failure.
+    if (failed) {
+      throw new ActionFailure(report);
+    }
+    return report;
   }
 
   /** A scan from Discovery: tries the addresses not identified yet, publishes. */
