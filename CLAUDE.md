@@ -319,6 +319,23 @@ premier test sur la NVIDIA SHIELD (`node scripts/probe.mjs <ip> --raw`).
 - L'application au premier plan absente des options du sélecteur y est ajoutée (et republiée) : les
   `supported_options` d'un appareil créé se mettent à jour sans bouton « Mettre à jour ».
 
+**Vérifié en réel : Freebox Player POP (03/12/2026)**
+
+- Android 10 (API 29), débogage réseau sur 5555. Sans la case « Toujours autoriser » cochée, la clé n'est pas
+  retenue : la demande revient à chaque connexion.
+- Lectures conformes au code (profil `FREEBOX_POP` des tests). `cmd package query-activities --components`
+  marche : 29 applications lançables sur 126 paquets (les applications sont celles que son propriétaire a
+  installées : une autre Pop aura sa propre liste).
+- Écran d'accueil `net.oqee.launcher`, alors que `com.google.android.tvlauncher` est installé sans être lançable :
+  ajouté comme paquet connu, il doublait « Écran d'accueil ». Même chose pour Disney+ (`com.disney.disneyplus` et
+  `fr.freebox.disneypluslauncher`). D'où une option par application connue, par son premier paquet installé.
+- Free TV (ex-OQEE) = `net.oqee.androidtv`. TF1+, M6+ et RMC BFM Play y sont des versions « free » (suffixe
+  `.free`).
+- Le shell ne donne pas le libellé des applications (`labelRes` seulement, sans l'APK) : la table de
+  `src/tv/apps.js` reste le seul moyen d'afficher un nom.
+- La touche « free » de la télécommande Bluetooth est `KEYCODE_NES_SHORTCUT_08` (5122) : `input keyevent 5122`
+  ouvre Free TV, comme `monkey -p net.oqee.androidtv`.
+
 **Dépôt**
 
 - `guim31/gladys-wled` n'a pas de `LICENSE` sur `main` : celle-ci vient de `guim31/gladys-pihole` (Apache-2.0,

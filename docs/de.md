@@ -1,15 +1,15 @@
 # Android TV / Fire TV (ADB)
 
-Steuere deine Android TV, Google TV, NVIDIA SHIELD, Android-Boxen und Amazon Fire TV aus Gladys über das lokale
-Netzwerk, per ADB (Android Debug Bridge): Ein/Aus, die App auf dem Bildschirm, Wiedergabe, Lautstärke und die
-Tasten der Fernbedienung, dazu Szenen-Auslöser, Szenen-Aktionen und ein Dashboard-Widget.
+Steuere deine Android TV, Google TV, NVIDIA SHIELD, Freebox Player POP, Android-Boxen und Amazon Fire TV aus
+Gladys über das lokale Netzwerk, per ADB (Android Debug Bridge): Ein/Aus, die App auf dem Bildschirm, Wiedergabe,
+Lautstärke und die Tasten der Fernbedienung, dazu Szenen-Auslöser, Szenen-Aktionen und ein Dashboard-Widget.
 
 > **Ohne die Hardware entwickelt: Rückmeldungen sind willkommen.** Die Integration ist mit simulierten Geräten
 > getestet, die auf echten Ausgaben beruhen, aber noch nicht mit jedem Modell. Erzähl uns im Forum, was bei dir
 > funktioniert.
 
-Diese Integration steht in keiner Verbindung zu Google, Amazon oder NVIDIA (not affiliated with Google, Amazon
-or NVIDIA). Android, Google TV, Fire TV und SHIELD sind Marken ihrer Inhaber.
+Diese Integration steht in keiner Verbindung zu Google, Amazon, NVIDIA oder Free (not affiliated with Google,
+Amazon, NVIDIA or Free). Android, Google TV, Fire TV, SHIELD und Freebox sind Marken ihrer Inhaber.
 
 ## Überblick
 
@@ -49,14 +49,14 @@ Protokoll der Google-TV-Fernbedienungs-App (Remote v2). Beide lassen sich zusamm
   deinem Router).
 - Entwickleroptionen und Netzwerk-Debugging auf dem Gerät aktiviert (siehe unten). Das ist nur einmal nötig.
 
-### Android TV, Google TV, NVIDIA SHIELD
+### Android TV, Google TV, NVIDIA SHIELD, Freebox Player POP
 
 1. Einstellungen → Geräteeinstellungen → Info: Klicke siebenmal auf **Build**. „Du bist jetzt Entwickler“
    erscheint.
 2. Einstellungen → Geräteeinstellungen → Entwickleroptionen: Aktiviere **USB-Debugging**.
 3. Auf einer NVIDIA SHIELD aktivierst du im selben Menü auch **Netzwerk-Debugging**: Es zeigt die zu nutzende
-   Adresse. Bei einem Chromecast mit Google TV und den meisten Boxen öffnet USB-Debugging den Port 5555 im
-   Netzwerk.
+   Adresse. Bei einem Chromecast mit Google TV, einem Freebox Player POP und den meisten Boxen öffnet
+   USB-Debugging den Port 5555 im Netzwerk.
 
 Manche Geräte mit Android 11+ bieten nur „Kabelloses Debugging“ (Kopplungscode, zufälliger Port): Dieser Modus
 wird nicht unterstützt. Auf so einem Gerät führst du einmal `adb tcpip 5555` von einem damit verbundenen
@@ -115,8 +115,10 @@ Jeder Fernseher und jede Box ist ein Gerät, benannt nach dem Modell (du kannst 
 | Lauter, Leiser, Stumm                           | TV-Tasten         | die Lautstärketasten (an einer Box per HDMI-CEC an den Fernseher weitergegeben)                                  |
 
 Die Liste **App** enthält die installierten Apps, die sich vom Startbildschirm öffnen lassen, mit ihrem Namen für
-die gängigen (Netflix, YouTube, Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Spotify, Deezer, Plex,
-Kodi, VLC…) und dem Paketnamen für die anderen. Die Liste wird alle sechs Stunden neu gelesen.
+die gängigen (Netflix, YouTube, Prime Video, Disney+, myCANAL, Molotov, france.tv, Arte, Free TV, TF1+, M6+,
+Spotify, Deezer, Plex, Kodi, VLC…) und dem Paketnamen für die anderen. Eine unter zwei Paketen installierte App
+erscheint nur einmal (zum Beispiel der Startbildschirm eines Freebox Player POP, der auch den von Google hat). Die
+Liste wird alle sechs Stunden neu gelesen.
 
 ### Aktualisierung
 
@@ -173,6 +175,18 @@ bietet eine an; diese Integration nicht.
   Nachrichten-Livestreams auf YouTube.
 - **Schlafenszeit der Kinder**: Wenn YouTube Kids nach 21 Uhr auf dem Fernseher der Kinder in den Vordergrund
   kommt, schicke den Eltern eine Nachricht oder schalte den Fernseher in den Standby.
+
+## Freebox Player POP
+
+Der Freebox Player POP ist eine Android-TV-10-Box. Geprüft an einem echten POP:
+
+- **Free TV** (früher OQEE) erscheint mit seinem Namen in der Liste **App** und in der Szenen-Aktion **App auf
+  dem Fernseher öffnen**. Ebenso TF1+, M6+ und RMC BFM Play, in ihrer Free-Version, wenn du sie installiert
+  hast.
+- Um Free TV vom Dashboard aus zu öffnen, füge eine Box **Geräte** mit der Funktion **App** des POP hinzu: Das
+  Widget hat nur Tasten.
+- **Startbildschirm** ist der von Free: Die Home-Taste führt dorthin zurück.
+- Im Standby verlässt der POP das Netzwerk: Gladys zeigt ihn als aus an und kann ihn nicht wieder einschalten.
 
 ## Fehlerbehebung
 

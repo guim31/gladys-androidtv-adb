@@ -18,6 +18,18 @@ the notes of the version's GitHub Release.
   The message asks to reload the page before saving the configuration, which would otherwise remove them.
   Checked that a Freebox Player POP announces itself this way; the typed addresses stay the fallback.
 
+## [1.1.0] - 2026-12-08
+
+### Added
+
+- Readable names for Free TV, TF1+, M6+, RMC BFM Play, Okoo, TuneIn Radio and Radioplayer, and for packages
+  seen on a Freebox Player POP (its home screen, the Freebox launcher of Disney+, the Android TV builds of Apple
+  TV and Paramount+), in the **Application** list and in the scene action and trigger lists. An application
+  installed under two packages (the home screen of a Freebox Player POP, which also holds Google's) shows once
+  in the **Application** list.
+- Documentation: a **Freebox Player POP** section (Free TV, its home screen, standby), and the POP named next
+  to the NVIDIA SHIELD.
+
 ### Fixed
 
 - **Connect the devices** shows its message in red, in the language of the user,
@@ -49,5 +61,6 @@ the notes of the version's GitHub Release.
   four languages.
 - `scripts/probe.mjs`, to check what the integration reads on a real device.
 
-[Unreleased]: https://github.com/guim31/gladys-androidtv-adb/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/guim31/gladys-androidtv-adb/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/guim31/gladys-androidtv-adb/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/guim31/gladys-androidtv-adb/releases/tag/v1.0.1

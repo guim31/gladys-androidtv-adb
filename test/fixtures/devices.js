@@ -149,7 +149,50 @@ export const ANDROID13 = {
   audio: { device: 'hdmi', max: 15, index: 6, muted: true, layout: 'android11' },
 };
 
-export const PROFILES = [SHIELD, FIRE_TV, CHROMECAST, BRAVIA, ANDROID13];
+/**
+ * Freebox Player POP, Android TV 10 — outputs read for real (scripts/probe.mjs
+ * --raw): its own home screen next to Google's (installed, never shown), Free
+ * TV, the "free" builds of the French services, a second Disney+ launcher. The
+ * applications are some of those its owner installed, not what every POP has.
+ */
+export const FREEBOX_POP = {
+  label: 'Freebox Player POP (Android 10)',
+  info: {
+    manufacturer: 'Freebox',
+    model: 'Freebox Player POP',
+    serial: 'F0000000000A',
+    release: '10',
+    sdk: '29',
+    eth: '00:00:5e:00:53:09',
+    wlan: null,
+  },
+  dialect: { activity: 'android9', media: 'numeric' },
+  launcher: 'net.oqee.launcher',
+  launchCategory: 'android.intent.category.LEANBACK_LAUNCHER',
+  queryComponents: true,
+  installed: [
+    'com.android.tv.settings',
+    'com.google.android.tvlauncher',
+    'net.oqee.launcher',
+    'net.oqee.androidtv',
+    'com.android.vending',
+    'com.netflix.ninja',
+    'com.disney.disneyplus',
+    'fr.freebox.disneypluslauncher',
+    'com.apple.atve.androidtv.appletv',
+    'com.cbs.ca',
+    'fr.tf1.mytf1.free',
+    'fr.m6.m6replay.free',
+    'com.nextinteractive.rmcbfmplay.tv.free',
+    'fr.francetv.zouzous',
+    'fr.freebox.fbx8lc.fbxdiags',
+  ],
+  // Installed, but not launchable from the home screen.
+  services: ['com.android.tv.settings', 'com.google.android.tvlauncher'],
+  audio: { device: 'hdmi', max: 15, index: 1, muted: false, layout: 'android10' },
+};
+
+export const PROFILES = [SHIELD, FIRE_TV, CHROMECAST, BRAVIA, ANDROID13, FREEBOX_POP];
 
 /** The main activity of the packages the profiles start. */
 export const ACTIVITIES = {
@@ -160,4 +203,6 @@ export const ACTIVITIES = {
   'com.google.android.youtube.tv': 'com.google.android.apps.youtube.tv.activity.ShellActivity',
   'com.amazon.firetv.youtube': 'dev.cobalt.app.MainActivity',
   'com.spotify.tv.android': '.SpotifyTVActivity',
+  'net.oqee.launcher': 'net.oqee.tvlauncher.ui.home.HomeActivity',
+  'net.oqee.androidtv': '.ui.main.RealMainActivity',
 };

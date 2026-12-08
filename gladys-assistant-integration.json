@@ -8,8 +8,8 @@
     "de": "Steuere Android TV, Google TV, Shield und Fire TV per Netzwerk-ADB: Ein/Aus, Apps, Medien, Tasten.",
     "es": "Controle Android TV, Google TV, Shield y Fire TV por ADB en red: encendido, apps, medios, teclas."
   },
-  "version": "1.0.1",
-  "docker_image": "ghcr.io/guim31/gladys-androidtv-adb:1.0.1",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/guim31/gladys-androidtv-adb:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/guim31/gladys-androidtv-adb/main/cover.png",
   "categories": ["multimedia"],
@@ -316,6 +316,51 @@
               }
             },
             {
+              "value": "free_tv",
+              "label": {
+                "en": "Free TV",
+                "fr": "Free TV",
+                "de": "Free TV",
+                "es": "Free TV"
+              }
+            },
+            {
+              "value": "tf1_plus",
+              "label": {
+                "en": "TF1+",
+                "fr": "TF1+",
+                "de": "TF1+",
+                "es": "TF1+"
+              }
+            },
+            {
+              "value": "m6_plus",
+              "label": {
+                "en": "M6+",
+                "fr": "M6+",
+                "de": "M6+",
+                "es": "M6+"
+              }
+            },
+            {
+              "value": "rmc_bfm_play",
+              "label": {
+                "en": "RMC BFM Play",
+                "fr": "RMC BFM Play",
+                "de": "RMC BFM Play",
+                "es": "RMC BFM Play"
+              }
+            },
+            {
+              "value": "okoo",
+              "label": {
+                "en": "Okoo",
+                "fr": "Okoo",
+                "de": "Okoo",
+                "es": "Okoo"
+              }
+            },
+            {
               "value": "spotify",
               "label": {
                 "en": "Spotify",
@@ -340,6 +385,24 @@
                 "fr": "YouTube Music",
                 "de": "YouTube Music",
                 "es": "YouTube Music"
+              }
+            },
+            {
+              "value": "tunein",
+              "label": {
+                "en": "TuneIn Radio",
+                "fr": "TuneIn Radio",
+                "de": "TuneIn Radio",
+                "es": "TuneIn Radio"
+              }
+            },
+            {
+              "value": "radioplayer",
+              "label": {
+                "en": "Radioplayer",
+                "fr": "Radioplayer",
+                "de": "Radioplayer",
+                "es": "Radioplayer"
               }
             },
             {
@@ -760,6 +823,51 @@
               }
             },
             {
+              "value": "free_tv",
+              "label": {
+                "en": "Free TV",
+                "fr": "Free TV",
+                "de": "Free TV",
+                "es": "Free TV"
+              }
+            },
+            {
+              "value": "tf1_plus",
+              "label": {
+                "en": "TF1+",
+                "fr": "TF1+",
+                "de": "TF1+",
+                "es": "TF1+"
+              }
+            },
+            {
+              "value": "m6_plus",
+              "label": {
+                "en": "M6+",
+                "fr": "M6+",
+                "de": "M6+",
+                "es": "M6+"
+              }
+            },
+            {
+              "value": "rmc_bfm_play",
+              "label": {
+                "en": "RMC BFM Play",
+                "fr": "RMC BFM Play",
+                "de": "RMC BFM Play",
+                "es": "RMC BFM Play"
+              }
+            },
+            {
+              "value": "okoo",
+              "label": {
+                "en": "Okoo",
+                "fr": "Okoo",
+                "de": "Okoo",
+                "es": "Okoo"
+              }
+            },
+            {
               "value": "spotify",
               "label": {
                 "en": "Spotify",
@@ -784,6 +892,24 @@
                 "fr": "YouTube Music",
                 "de": "YouTube Music",
                 "es": "YouTube Music"
+              }
+            },
+            {
+              "value": "tunein",
+              "label": {
+                "en": "TuneIn Radio",
+                "fr": "TuneIn Radio",
+                "de": "TuneIn Radio",
+                "es": "TuneIn Radio"
+              }
+            },
+            {
+              "value": "radioplayer",
+              "label": {
+                "en": "Radioplayer",
+                "fr": "Radioplayer",
+                "de": "Radioplayer",
+                "es": "Radioplayer"
               }
             },
             {

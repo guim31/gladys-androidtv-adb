@@ -190,7 +190,7 @@ test('the four documentation files have the same sections', () => {
     assert.ok(docs[lang].length >= 3000, `docs/${lang}.md is too short`);
     assert.match(docs[lang], /Google|Amazon|NVIDIA/);
   }
-  assert.match(docs.en, /not affiliated with Google, Amazon or NVIDIA/);
+  assert.match(docs.en, /not affiliated with Google, Amazon, NVIDIA or Free/);
   assert.match(docs.de, /(?<!\p{L})du(?!\p{L})/u);
   assert.ok(!POLITE_GERMAN.test(docs.de.replace(/„[^“]*“/g, '')), 'docs/de.md: du, not Sie');
 });

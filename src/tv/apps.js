@@ -7,7 +7,12 @@
 // `launch_app`, trigger filter `app_opened`): they never change.
 //
 // Package names come from python-androidtv (androidtv/constants.py, MIT,
-// Jeff Irion), completed with French services. Only the names are kept.
+// Jeff Irion), completed with French services and with the packages read on a
+// Freebox Player POP (its own home screen, Free TV and the "free" builds of
+// TF1+, M6+ and RMC BFM Play). Only the names are kept.
+//
+// The first package of a key is the one preferred when several are installed:
+// launched first, and the one the selector offers.
 // -----------------------------------------------------------------------------
 
 export const APPS = [
@@ -27,7 +32,12 @@ export const APPS = [
       'com.amazon.avod',
     ],
   },
-  { key: 'disney_plus', name: 'Disney+', packages: ['com.disney.disneyplus'] },
+  {
+    key: 'disney_plus',
+    name: 'Disney+',
+    // Seen on a Freebox Player POP: a Freebox launcher for Disney+, next to the app.
+    packages: ['com.disney.disneyplus', 'fr.freebox.disneypluslauncher'],
+  },
   {
     key: 'apple_tv',
     name: 'Apple TV',
@@ -35,17 +45,29 @@ export const APPS = [
       'com.apple.atve.android.appletv',
       'com.apple.atve.amazon.appletv',
       'com.apple.atve.sony.appletv',
+      'com.apple.atve.androidtv.appletv',
     ],
   },
   { key: 'max', name: 'Max', packages: ['com.wbd.stream', 'com.hbo.hbonow'] },
-  { key: 'paramount_plus', name: 'Paramount+', packages: ['com.cbs.ott'] },
+  { key: 'paramount_plus', name: 'Paramount+', packages: ['com.cbs.ott', 'com.cbs.ca'] },
   { key: 'canal_plus', name: 'myCANAL', packages: ['com.canal.android.canal'] },
   { key: 'molotov', name: 'Molotov', packages: ['tv.molotov.app'] },
   { key: 'france_tv', name: 'france.tv', packages: ['fr.francetv.pluzz'] },
   { key: 'arte', name: 'Arte', packages: ['tv.arte.plus7'] },
+  { key: 'free_tv', name: 'Free TV', packages: ['net.oqee.androidtv'] },
+  { key: 'tf1_plus', name: 'TF1+', packages: ['fr.tf1.mytf1', 'fr.tf1.mytf1.free'] },
+  { key: 'm6_plus', name: 'M6+', packages: ['fr.m6.m6replay', 'fr.m6.m6replay.free'] },
+  {
+    key: 'rmc_bfm_play',
+    name: 'RMC BFM Play',
+    packages: ['com.nextinteractive.rmcbfmplay', 'com.nextinteractive.rmcbfmplay.tv.free'],
+  },
+  { key: 'okoo', name: 'Okoo', packages: ['fr.francetv.zouzous'] },
   { key: 'spotify', name: 'Spotify', packages: ['com.spotify.tv.android'] },
   { key: 'deezer', name: 'Deezer', packages: ['deezer.android.tv'] },
   { key: 'youtube_music', name: 'YouTube Music', packages: ['com.google.android.youtube.tvmusic'] },
+  { key: 'tunein', name: 'TuneIn Radio', packages: ['tunein.player'] },
+  { key: 'radioplayer', name: 'Radioplayer', packages: ['fr.radioplayer.android'] },
   {
     key: 'youtube_kids',
     name: 'YouTube Kids',
@@ -78,7 +100,9 @@ export const APPS = [
       de: 'Startbildschirm',
       es: 'Pantalla de inicio',
     },
+    // The Freebox Player POP has Google's launcher installed but shows its own: first.
     packages: [
+      'net.oqee.launcher',
       'com.google.android.tvlauncher',
       'com.google.android.apps.tv.launcherx',
       'com.google.android.leanbacklauncher',

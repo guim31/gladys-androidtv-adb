@@ -30,6 +30,7 @@ import {
 } from '../src/tv/parse.js';
 import { ANDROID13, BRAVIA, CHROMECAST, FIRE_TV, PROFILES, SHIELD } from './fixtures/devices.js';
 import { simulateDevice } from './helpers/simulator.js';
+import { APPS } from '../src/tv/apps.js';
 
 for (const profile of PROFILES) {
   test(`${profile.label}: identity, foreground app, playback and volume are read`, () => {
@@ -289,5 +290,15 @@ test('keys, power and volume commands', () => {
 test('the read commands fit in one legacy ADB packet', () => {
   for (const command of [INFO_COMMAND, STATE_COMMAND]) {
     assert.ok(Buffer.byteLength(`shell:${command}\0`) <= 4096);
+  }
+});
+
+test('the application table: one key per application, one application per package', () => {
+  const keys = APPS.map((app) => app.key);
+  assert.equal(new Set(keys).size, keys.length);
+  const packages = APPS.flatMap((app) => app.packages);
+  assert.equal(new Set(packages).size, packages.length);
+  for (const pkg of packages) {
+    assert.ok(isValidPackage(pkg), pkg);
   }
 });
