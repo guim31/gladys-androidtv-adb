@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-08
+
 ### Added
 
 - Readable names for Free TV, TF1+, M6+, RMC BFM Play, Okoo, TuneIn Radio and Radioplayer, and for packages
@@ -51,5 +53,6 @@ the notes of the version's GitHub Release.
   four languages.
 - `scripts/probe.mjs`, to check what the integration reads on a real device.
 
-[Unreleased]: https://github.com/guim31/gladys-androidtv-adb/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/guim31/gladys-androidtv-adb/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/guim31/gladys-androidtv-adb/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/guim31/gladys-androidtv-adb/releases/tag/v1.0.1
