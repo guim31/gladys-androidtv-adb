@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Changed
+
+- The catalog description names the Freebox Player POP, so searching "freebox" or "pop" in the Gladys integrations finds this one (without the `keywords` field, which needs Gladys 5.3.0).
+
 ## [1.1.0] - 2026-12-08
 
 ### Added
