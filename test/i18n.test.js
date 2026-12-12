@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { LANGUAGES } from '../src/config.js';
 import { NAMES, PLAYBACK_STATES } from '../src/devices.js';
-import { CONNECT_TEXT, ERROR_TEXT, STATUS_TEXT } from '../src/i18n.js';
+import { CONNECT_TEXT, ERROR_TEXT, SEARCH_TEXT, STATUS_TEXT } from '../src/i18n.js';
 import { APPS } from '../src/tv/apps.js';
 import { KEYS } from '../src/tv/keys.js';
 import { TEXT } from '../src/widgets.js';
@@ -142,6 +142,9 @@ test('every message table of the code has the four languages', () => {
     ),
     ...Object.entries(CONNECT_TEXT).flatMap(([key, value]) =>
       problems(value, `CONNECT_TEXT.${key}`, MAX.message),
+    ),
+    ...Object.entries(SEARCH_TEXT).flatMap(([key, value]) =>
+      problems(value, `SEARCH_TEXT.${key}`, MAX.message),
     ),
     ...Object.entries(ERROR_TEXT).flatMap(([key, value]) =>
       // A widget toast is cut at 200 characters.

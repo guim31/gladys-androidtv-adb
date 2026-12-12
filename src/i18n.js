@@ -109,6 +109,43 @@ export const CONNECT_TEXT = {
   },
 };
 
+/** First lines of the report of the "Search the network" action. */
+export const SEARCH_TEXT = {
+  none: {
+    en: 'No device announces network debugging on the local network. Check that debugging is enabled on the device, or type its address.',
+    fr: "Aucun appareil n'annonce le débogage réseau sur le réseau local. Vérifiez que le débogage est activé sur l'appareil, ou saisissez son adresse.",
+    de: 'Kein Gerät im lokalen Netzwerk meldet Netzwerk-Debugging. Prüfe, ob das Debugging auf dem Gerät aktiv ist, oder gib seine Adresse ein.',
+    es: 'Ningún dispositivo anuncia la depuración por red en la red local. Compruebe que la depuración esté activada en el dispositivo o introduzca su dirección.',
+  },
+  // The Configuration screen keeps the list it loaded: saving it as it is
+  // would remove the addresses just added (Gladys does not refresh it).
+  added: {
+    en: (found, added) =>
+      `Found on the network: ${found}. Added to the configuration: ${added}. Reload the page before you save the configuration, or these addresses will be removed.`,
+    fr: (found, added) =>
+      `Trouvé sur le réseau : ${found}. Ajouté à la configuration : ${added}. Rechargez la page avant d'enregistrer la configuration, sinon ces adresses seront retirées.`,
+    de: (found, added) =>
+      `Im Netzwerk gefunden: ${found}. Zur Konfiguration hinzugefügt: ${added}. Lade die Seite neu, bevor du die Konfiguration speicherst, sonst werden diese Adressen wieder entfernt.`,
+    es: (found, added) =>
+      `Encontrado en la red: ${found}. Añadido a la configuración: ${added}. Recargue la página antes de guardar la configuración; si no, se quitarán estas direcciones.`,
+  },
+  known: {
+    en: (found) => `Found on the network: ${found}, already in the configuration.`,
+    fr: (found) => `Trouvé sur le réseau : ${found}, déjà dans la configuration.`,
+    de: (found) => `Im Netzwerk gefunden: ${found}, bereits in der Konfiguration.`,
+    es: (found) => `Encontrado en la red: ${found}, ya en la configuración.`,
+  },
+  failed: {
+    en: (reason) => `The network search failed (${reason}). Type the address of the device.`,
+    fr: (reason) =>
+      `La recherche sur le réseau a échoué (${reason}). Saisissez l'adresse de l'appareil.`,
+    de: (reason) =>
+      `Die Suche im Netzwerk ist fehlgeschlagen (${reason}). Gib die Adresse des Geräts ein.`,
+    es: (reason) =>
+      `La búsqueda en la red ha fallado (${reason}). Introduzca la dirección del dispositivo.`,
+  },
+};
+
 /** Errors shown when a command fails (ack of a control, scene action, widget). */
 export const ERROR_TEXT = {
   unknownDevice: {

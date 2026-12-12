@@ -14,6 +14,12 @@
   "cover_image": "https://raw.githubusercontent.com/guim31/gladys-androidtv-adb/main/cover.png",
   "categories": ["multimedia"],
   "transports": ["local"],
+  "network_discovery": [
+    {
+      "type": "mdns",
+      "service": "_adb._tcp"
+    }
+  ],
   "config_schema": [
     {
       "key": "intro",
@@ -25,10 +31,10 @@
         "es": "Antes de empezar"
       },
       "description": {
-        "en": "On the TV or box: enable the developer options (click 7 times on the build number), then network debugging (Fire TV: ADB debugging). Type its IP address below and save: the screen asks \"Allow debugging?\". Tick \"Always allow\" and accept. Complements the Android TV Remote integration: ADB also works on Fire TV, opens any app and reads the app on screen.",
-        "fr": "Sur la TV ou la box : activez les options pour les développeurs (7 clics sur le numéro de build), puis le débogage réseau (Fire TV : débogage ADB). Saisissez son adresse IP ci-dessous et enregistrez : l'écran demande « Autoriser le débogage ? ». Cochez « Toujours autoriser » et acceptez. Complète l'intégration Android TV Remote : l'ADB marche aussi sur Fire TV, ouvre n'importe quelle appli et lit celle à l'écran.",
-        "de": "Am Fernseher oder an der Box: Aktiviere die Entwickleroptionen (7-mal auf die Build-Nummer klicken), dann das Netzwerk-Debugging (Fire TV: ADB-Debugging). Gib unten die IP-Adresse ein und speichere: Der Bildschirm fragt „Debugging zulassen?“. Kreuze „Immer zulassen“ an und bestätige. Ergänzt die Integration Android TV Remote: ADB funktioniert auch mit Fire TV, öffnet jede App und liest die App auf dem Bildschirm.",
-        "es": "En el televisor o la caja: active las opciones para desarrolladores (7 clics en el número de compilación) y luego la depuración por red (Fire TV: depuración ADB). Introduzca su dirección IP abajo y guarde: la pantalla pregunta «¿Permitir la depuración?». Marque «Permitir siempre» y acepte. Complementa la integración Android TV Remote: ADB también funciona en Fire TV, abre cualquier aplicación y lee la que está en pantalla."
+        "en": "On the TV or box: enable the developer options (click 7 times on the build number), then network debugging (Fire TV: ADB debugging). Type its IP address below and save, or run the search at the bottom of the page: the screen asks \"Allow debugging?\". Tick \"Always allow\" and accept. Complements the Android TV Remote integration: ADB also works on Fire TV, opens any app and reads the app on screen.",
+        "fr": "Sur la TV ou la box : activez les options pour les développeurs (7 clics sur le numéro de build), puis le débogage réseau (Fire TV : débogage ADB). Saisissez son adresse IP ci-dessous et enregistrez, ou lancez la recherche en bas de page : l'écran demande « Autoriser le débogage ? ». Cochez « Toujours autoriser » et acceptez. Complète l'intégration Android TV Remote : l'ADB marche aussi sur Fire TV, ouvre n'importe quelle appli et lit celle à l'écran.",
+        "de": "Am Fernseher oder an der Box: Aktiviere die Entwickleroptionen (7-mal auf die Build-Nummer klicken), dann das Netzwerk-Debugging (Fire TV: ADB-Debugging). Gib unten die IP-Adresse ein und speichere, oder starte die Suche unten auf der Seite: Der Bildschirm fragt „Debugging zulassen?“. Kreuze „Immer zulassen“ an und bestätige. Ergänzt die Integration Android TV Remote: ADB funktioniert auch mit Fire TV, öffnet jede App und liest die App auf dem Bildschirm.",
+        "es": "En el televisor o la caja: active las opciones para desarrolladores (7 clics en el número de compilación) y luego la depuración por red (Fire TV: depuración ADB). Introduzca su dirección IP abajo y guarde, o lance la búsqueda al final de la página: la pantalla pregunta «¿Permitir la depuración?». Marque «Permitir siempre» y acepte. Complementa la integración Android TV Remote: ADB también funciona en Fire TV, abre cualquier aplicación y lee la que está en pantalla."
       },
       "links": [
         {
@@ -152,6 +158,16 @@
     }
   ],
   "actions": [
+    {
+      "key": "search",
+      "label": {
+        "en": "Search the network for devices and connect them",
+        "fr": "Rechercher les appareils sur le réseau et les connecter",
+        "de": "Geräte im Netzwerk suchen und verbinden",
+        "es": "Buscar los dispositivos en la red y conectarlos"
+      },
+      "timeout_seconds": 120
+    },
     {
       "key": "connect",
       "label": {

@@ -15,6 +15,7 @@ import { SCENE_ACTIONS } from '../src/scenes.js';
 import { APP_KEYS } from '../src/tv/apps.js';
 import { KEY_IDS } from '../src/tv/keys.js';
 import { DEFAULT_BUTTONS, WIDGETS } from '../src/widgets.js';
+import { ADB_SERVICE } from '../src/search.js';
 
 const manifest = JSON.parse(
   await readFile(new URL('../gladys-assistant-integration.json', import.meta.url), 'utf8'),
@@ -50,9 +51,9 @@ test('identity: name, catalog, image, transports', () => {
     manifest.cover_image,
     /^https:\/\/raw\.githubusercontent\.com\/guim31\/gladys-androidtv-adb\//,
   );
-  // No mediated discovery: adbd does not announce the network debugging port
-  // reliably (see CLAUDE.md), the addresses are typed.
-  assert.equal(manifest.network_discovery, undefined);
+  // Mediated mDNS discovery, for the "Search the network" action only: the
+  // typed addresses stay the fallback (not every model announces _adb._tcp).
+  assert.deepEqual(manifest.network_discovery, [{ type: 'mdns', service: ADB_SERVICE }]);
 });
 
 test('the manifest version is the package version, and the image is tagged with it', () => {

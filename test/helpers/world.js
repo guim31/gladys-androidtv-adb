@@ -41,6 +41,8 @@ export function recordingLogger(lines = []) {
  * @param {boolean} [options.create] add every discovered device to Gladys
  * @param {object} [options.config] extra configuration values
  * @param {boolean} [options.timers] run the integration's reading timers
+ * @param {(devices: object[]) => object} [options.scanResults] what the core's
+ * network scans return, built from the simulated devices ({ mdns: [...] })
  */
 export async function createWorld(t, options = {}) {
   const {
@@ -50,6 +52,7 @@ export async function createWorld(t, options = {}) {
     create = true,
     config = {},
     timers = false,
+    scanResults = () => ({}),
   } = options;
   const dataDir = await mkdtemp(join(tmpdir(), 'gladys-androidtv-adb-'));
   const logger = recordingLogger();
@@ -66,9 +69,17 @@ export async function createWorld(t, options = {}) {
       language: 'fr',
       ...config,
     },
+    scanResults: scanResults(devices),
   });
   // The user answers the prompt within a second, or never.
-  const app = registerHandlers(gladys, { dataDir, timers, logger, promptTimeoutMs: 1000 });
+  // The fake devices listen on 127.0.0.1, which the network search drops.
+  const app = registerHandlers(gladys, {
+    dataDir,
+    timers,
+    logger,
+    promptTimeoutMs: 1000,
+    keepAddress: () => true,
+  });
   t.after(async () => {
     await app.stop();
     await Promise.all(devices.map((d) => d.adbd.close()));

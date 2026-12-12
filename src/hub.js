@@ -18,9 +18,9 @@
 // "Connect the devices" action: never in a loop.
 // -----------------------------------------------------------------------------
 
-import { AdbConnection, AdbError } from './adb/connection.js';
+import { AdbConnection, AdbError, answersAdb } from './adb/connection.js';
 import { keyFingerprint } from './adb/keys.js';
-import { STANDBY_INTERVAL } from './config.js';
+import { STANDBY_INTERVAL, normalizeConfig } from './config.js';
 import {
   buildDevice,
   defaultName,
@@ -33,11 +33,13 @@ import {
   ActionFailure,
   CONNECT_TEXT,
   ERROR_TEXT,
+  SEARCH_TEXT,
   STATUS_TEXT,
   localize,
   localizedError,
 } from './i18n.js';
 import { IssueLog } from './issues.js';
+import { PROBE_MS, SEARCH_SECONDS, hostText, hostsFromMdns, isDeviceAddress } from './search.js';
 import { appName, findAppByKey, findAppByPackage } from './tv/apps.js';
 import {
   INFO_COMMAND,
@@ -102,6 +104,8 @@ export class Hub {
    * @param {boolean} [options.timers] run the loops' timers (tests may turn them off)
    * @param {() => number} [options.now]
    * @param {number} [options.promptTimeoutMs] how long the prompt waits for the user
+   * @param {(ip: string) => boolean} [options.keepAddress] which addresses the
+   * network search keeps (tests: the fake devices listen on 127.0.0.1)
    */
   constructor({
     gladys,
@@ -110,8 +114,10 @@ export class Hub {
     timers = true,
     now = () => Date.now(),
     promptTimeoutMs = PROMPT_TIMEOUT_MS,
+    keepAddress = isDeviceAddress,
   }) {
     this.gladys = gladys;
+    this.keepAddress = keepAddress;
     this.promptTimeoutMs = promptTimeoutMs;
     this.store = store;
     this.logger = logger;
@@ -130,10 +136,14 @@ export class Hub {
   // ---------------------------------------------------------------------------
 
   /**
-   * (Re)starts with a configuration: new addresses get a loop (and may open
-   * the prompt once), removed ones are closed, everything is read now.
+   * (Re)starts with a configuration: new addresses get a loop, removed ones
+   * are closed, every device is read now (and may open the prompt once),
+   * unless the caller connects them itself.
+   * @param {object} config a normalized configuration
+   * @param {{ read?: boolean }} [options] read: false leaves the first
+   * connection (and its prompt) to the caller
    */
-  async apply(config) {
+  async apply(config, { read = true } = {}) {
     this.stopped = false;
     this.config = config;
     // After a reconnection Gladys may show a stale status: send it again.
@@ -150,7 +160,9 @@ export class Hub {
       }
     }
     await this.publishDevices();
-    await Promise.all([...this.tvs.values()].map((tv) => this.read(tv, { force: true })));
+    if (read) {
+      await Promise.all([...this.tvs.values()].map((tv) => this.read(tv, { force: true })));
+    }
     await this.updateConnectionStatus();
   }
 
@@ -769,15 +781,17 @@ export class Hub {
    * the prompt where the key is unknown, and reports. Without an address, or
    * when a device stays unconnected, the report is a failure: red under the
    * button instead of green.
+   * @param {object[]} [intro] multi-language lines put before the report
    * @returns {Promise<object>} a multi-language message
    * @throws {ActionFailure} the multi-language report of what went wrong
    */
-  async connectAll() {
+  async connectAll(intro = []) {
     if (!this.config || this.config.hosts.length === 0) {
       throw new ActionFailure(CONNECT_TEXT.none);
     }
     let failed = false;
     const lines = [
+      ...intro,
       localize((lang) => CONNECT_TEXT.fingerprint[lang](keyFingerprint(this.store.privateKey))),
     ];
     // In parallel: each device may wait for its prompt, within the action timeout.
@@ -815,6 +829,58 @@ export class Hub {
       throw new ActionFailure(report);
     }
     return report;
+  }
+
+  /**
+   * The "Search the network" action: the core lists the devices announcing
+   * network debugging (mDNS), the addresses that answer ADB are added to the
+   * configuration (as if typed), then every device is connected as by
+   * "Connect the devices": the prompt shows once on each new screen.
+   * @returns {Promise<object>} a multi-language message
+   * @throws {ActionFailure} nothing found, the search refused, or a device
+   * left unconnected
+   */
+  async searchNetwork() {
+    let announced;
+    try {
+      announced = hostsFromMdns(
+        await this.gladys.scanNetwork('mdns', { timeoutSeconds: SEARCH_SECONDS }),
+        { keep: this.keepAddress },
+      );
+    } catch (err) {
+      throw new ActionFailure(localize((lang) => SEARCH_TEXT.failed[lang](err.message)));
+    }
+    // The core resolves the announcements by host name ("Android.local" on
+    // many devices): an address that does not answer ADB would be retried
+    // forever with an error status. No prompt: only CNXN is sent.
+    const answers = await Promise.all(
+      announced.map((host) => answersAdb(host, { timeoutMs: PROBE_MS })),
+    );
+    const found = announced.filter((_, index) => answers[index]);
+    if (found.length === 0) {
+      throw new ActionFailure(SEARCH_TEXT.none);
+    }
+    const configured = new Set((this.config?.hosts ?? []).map((h) => h.address));
+    const added = found.filter((h) => !configured.has(h.address));
+    const list = (hosts) => hosts.map(hostText).join(', ');
+    if (added.length > 0) {
+      // Appended to what the user typed, untouched (an invalid entry stays visible).
+      const raw = (await this.gladys.getConfig()) ?? {};
+      const typed = typeof raw.hosts === 'string' ? raw.hosts.trim() : '';
+      const hosts = [typed, list(added)].filter(Boolean).join(', ');
+      await this.gladys.setConfig({ hosts });
+      // No config-updated echo comes back from Gladys: applied here.
+      await this.apply(normalizeConfig({ ...raw, hosts }), { read: false });
+    }
+    this.logger.debug(
+      `Network search: ${announced.length} announced, ${found.length} answer ADB, ${added.length} added`,
+    );
+    const intro = localize((lang) =>
+      added.length > 0
+        ? SEARCH_TEXT.added[lang](list(found), list(added))
+        : SEARCH_TEXT.known[lang](list(found)),
+    );
+    return this.connectAll([intro]);
   }
 
   /** A scan from Discovery: tries the addresses not identified yet, publishes. */
